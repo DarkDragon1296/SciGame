@@ -3,8 +3,6 @@
 #include "Window.hpp"
 #include <glm/ext.hpp>
 
-// TODO: Review this class and Camera.cpp
-
 namespace render {
 
 class Camera {
@@ -15,10 +13,6 @@ class Camera {
                 view(glm::lookAt(pos, pos + dir, up)) {}
 
     float speed{0.1f};
-    float yaw  {0.0f};
-    float yaw_speed{0.7f};
-    float pitch{0.0f};
-    float pitch_speed{0.7f};
 
     glm::vec3 abs_up{0.0f, 1.0f,   0.0f};
     glm::vec3 target{0.0f, 0.0f,   1.0f}; // TODO: del
@@ -35,25 +29,6 @@ class Camera {
 
     inline void tp(glm::vec3 tp_pos) {
         pos = tp_pos;
-        view = glm::lookAt(pos, pos + dir, up); 
-    }
-
-    inline void rot(float yaw_deg, float pitch_deg) {
-        yaw   += yaw_deg;
-        pitch += pitch_deg;
-
-        if (pitch > 89.0f) {
-            pitch = 89.0f;
-        } else if (pitch < -89.0f) {
-            pitch = -89.0f;
-        }
-
-        dir[0] = float(-sin(glm::radians(yaw)) * cos(glm::radians(pitch)));
-        dir[1] = float( sin(glm::radians(pitch)));
-        dir[2] = float( cos(glm::radians(yaw)) * cos(glm::radians(pitch)));
-
-        right = glm::normalize(glm::cross(dir, abs_up));
-        up    = glm::normalize(glm::cross(right, dir));
         view = glm::lookAt(pos, pos + dir, up); 
     }
 };

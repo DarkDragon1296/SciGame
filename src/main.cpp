@@ -1,8 +1,12 @@
-#include "glad.hpp"
+#include "Renderer.hpp"
 #include "Window.hpp"
 #include <iostream>
 
+const char *vshader_path = "src/shaders/vertex_shader.vs";
+const char *fshader_path = "src/shaders/fragment_shader.fs";
+
 using namespace render;
+using namespace gmt;
 
 int run_app();
 
@@ -18,6 +22,19 @@ int main() {
 }
 
 int run_app() {
+    Triangle tr{};
+    tr.dots[0][0] = 0.0f;
+    tr.dots[0][1] = 0.0f;
+    tr.dots[0][2] = 0.0f;
+    tr.dots[1][0] = 1.0f;
+    tr.dots[1][1] = 0.0f;
+    tr.dots[1][2] = 0.0f;
+    tr.dots[2][0] = 0.0f;
+    tr.dots[2][1] = 1.0f;
+    tr.dots[2][2] = 0.0f;
+    ObjsData objs{};
+    objs.tr_data.push_tr(tr);
+
     std::optional<Window> opt = Window::create(WIDTH, HEIGHT, "triangles");
 
     if (!opt.has_value()) {
@@ -32,7 +49,19 @@ int run_app() {
         return EXIT_FAILURE;
     }
 
-        while (!glfwWindowShouldClose(window.get())) {
+    Renderer renderer = {
+        std::move(objs.tr_data.move_tr()),
+        std::move(objs.int_tr),
+        std::move(objs.int_seg),
+        Camera{},
+        Shader{vshader_path, fshader_path},
+    };
+
+    while (!glfwWindowShouldClose(window.get())) {
+        process_input(window, renderer.camera);
+
+        renderer.clear();
+        renderer.draw();
 
         glfwSwapBuffers(window.get());
         glfwPollEvents();

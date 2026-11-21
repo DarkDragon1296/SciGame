@@ -72,7 +72,7 @@ target_sources(
   ${PROJECT_NAME}
 
   PRIVATE
-    src/main.cpp src/Window.cpp
+    src/main.cpp src/Window.cpp src/glad.cpp
 )
 
 target_link_libraries(

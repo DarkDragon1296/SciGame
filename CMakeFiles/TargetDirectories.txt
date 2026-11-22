@@ -1,3 +1,0 @@
-/home/dark-dragon1296/proga/sci/CMakeFiles/scigame.dir
-/home/dark-dragon1296/proga/sci/CMakeFiles/edit_cache.dir
-/home/dark-dragon1296/proga/sci/CMakeFiles/rebuild_cache.dir

@@ -61,7 +61,7 @@ void Renderer::init_matrices() const {
                        1, GL_FALSE, glm::value_ptr(projection));
 }
 
-void Renderer::update_camera(GLFWwindow *window) const {
+void Renderer::update_camera(GLFWwindow *window) const { // if window don't resize -- skip it
     int width, height;
     glfwGetWindowSize(window, &width, &height);
     const float aspect = static_cast<float>(height) / static_cast<float>(width);

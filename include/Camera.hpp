@@ -14,9 +14,9 @@ class Camera {
 
     float speed{0.1f};
 
-    glm::vec3 abs_up{0.0f, 1.0f,   0.0f};
-    glm::vec3 target{0.0f, 0.0f,   1.0f}; // TODO: del
-    glm::vec3 pos   {0.0f, 0.0f, -10.0f};
+    glm::vec3 abs_up{0.0f, 1.0f, 0.0f};
+    glm::vec3 target{0.0f, 0.0f, 1.0f}; // TODO: del
+    glm::vec3 pos   {0.0f, 0.0f, 10.0f};
     glm::vec3 dir;
     glm::vec3 right;
     glm::vec3 up;

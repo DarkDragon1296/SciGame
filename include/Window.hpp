@@ -6,9 +6,13 @@
 
 namespace render {
 
+enum HDTV {
+    HDTV_1920_1080
+};
+
 enum WindowProperties {
-  HEIGHT = 600,
-  WIDTH  = 800
+  WINDOW_INIT_HEIGHT = 600,
+  WINDOW_INIT_WIDTH  = 800
 };
 
 class Window {

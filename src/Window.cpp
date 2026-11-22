@@ -2,8 +2,9 @@
 
 namespace {
 void size_callback([[maybe_unused]] GLFWwindow *window, 
-                   int width, int height) {
-    glViewport(0, 0, width, height); // TODO: (*) window resize fix
+                   int width, int height)
+{
+    glViewport(0, 0, width, height);
 }
 }
 

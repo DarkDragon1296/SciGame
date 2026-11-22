@@ -35,7 +35,8 @@ int run_app() {
     ObjsData objs{};
     objs.tr_data.push_tr(tr);
 
-    std::optional<Window> opt = Window::create(WIDTH, HEIGHT, "triangles");
+    std::optional<Window> opt = Window::create(WINDOW_INIT_WIDTH,
+                                               WINDOW_INIT_HEIGHT, "SciGame");
 
     if (!opt.has_value()) {
         std::cout << "Failed to initialize window" << std::endl;

@@ -2,8 +2,8 @@
 
 namespace render {
 
-Renderer::Renderer(TrBatch &&triangles_, IntTrBatch &&int_tr_, IntSegBatch &&int_seg_,
-         Camera camera_, Shader &&shader_) 
+Renderer::Renderer(TrBatch &&triangles_, IntTrBatch &&int_tr_,
+    IntSegBatch &&int_seg_, Camera camera_, Shader &&shader_) 
     : triangles{std::move(triangles_)},
       int_tr{std::move(int_tr_)},
       int_seg{std::move(int_seg_)},
@@ -49,9 +49,8 @@ void Renderer::apply_camera() const {
 
 
 void Renderer::init_matrices() const {
-    glm::mat4 projection = glm::perspective(glm::radians(45.0f),
-                                            (float)WIDTH / (float)HEIGHT,
-                                            0.1f, 100.0f);
+    glm::mat4 projection = glm::ortho(-2.0f, 2.0f, -2.0f, 2.0f,
+                                      -100.0f, 100.0f);
 
     glm::mat4 model = glm::mat4(1.0f);
     model = glm::rotate(model, glm::radians(0.0f), glm::vec3(0.0f, 1.0f, 0.0f));

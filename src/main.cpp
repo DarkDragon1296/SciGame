@@ -62,6 +62,7 @@ int run_app() {
         process_input(window, renderer.camera);
 
         renderer.clear();
+        renderer.update_camera(window.get());
         renderer.draw();
 
         glfwSwapBuffers(window.get());

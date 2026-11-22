@@ -13,6 +13,7 @@ class Camera {
                 view(glm::lookAt(pos, pos + dir, up)) {}
 
     float speed{0.1f};
+    float zoom{1.0f};
 
     glm::vec3 abs_up{0.0f, 1.0f, 0.0f};
     glm::vec3 target{0.0f, 0.0f, 1.0f}; // TODO: del
@@ -30,6 +31,14 @@ class Camera {
     inline void tp(glm::vec3 tp_pos) {
         pos = tp_pos;
         view = glm::lookAt(pos, pos + dir, up); 
+    }
+
+    inline void set_zoom(float n) {
+        zoom = n;
+    }
+
+    inline float get_zoom() const {
+        return zoom;
     }
 };
 

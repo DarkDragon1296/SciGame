@@ -17,12 +17,14 @@ class Renderer {
     IntTrBatch int_tr;
     IntSegBatch int_seg;
     Camera camera;
+    
     Shader shader;
 
     Renderer(TrBatch &&triangles_, IntTrBatch &&int_tr_, IntSegBatch &&int_seg_,
              Camera camera_, Shader &&shader_); 
 
-    void draw() const; 
+    void draw() const;
+    void update_camera(GLFWwindow *window) const;
     void clear() const;
 
     private:

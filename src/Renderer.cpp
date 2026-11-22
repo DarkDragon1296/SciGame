@@ -47,7 +47,6 @@ void Renderer::apply_camera() const {
                        1, GL_FALSE, glm::value_ptr(camera.view));
 }
 
-
 void Renderer::init_matrices() const {
     glm::mat4 projection = glm::ortho(-2.0f, 2.0f, -2.0f, 2.0f,
                                       -100.0f, 100.0f);
@@ -58,6 +57,31 @@ void Renderer::init_matrices() const {
     apply_camera();
     glUniformMatrix4fv(shader.get_uniform_location("model"), 
                        1, GL_FALSE, glm::value_ptr(model));
+    glUniformMatrix4fv(shader.get_uniform_location("projection"), 
+                       1, GL_FALSE, glm::value_ptr(projection));
+}
+
+void Renderer::update_camera(GLFWwindow *window) const {
+    int width, height;
+    glfwGetWindowSize(window, &width, &height);
+    const float aspect = static_cast<float>(height) / static_cast<float>(width);
+    float zoom = camera.get_zoom();
+    float zoom_aspect = zoom * aspect;
+
+// if 16x9 screen 
+    glm::mat4 projection;
+    float resolution = 9.0f / 16.0f;
+    float zoom_resolution = zoom * resolution;
+
+    if (aspect > resolution) {
+        projection = glm::ortho(-zoom_resolution / aspect,
+                                 zoom_resolution / aspect, -zoom_resolution,
+                                 zoom_resolution, -100.0f, 100.0f);
+    } else {
+        projection = glm::ortho(-zoom, zoom, -zoom_aspect, zoom_aspect,
+                                -100.0f, 100.0f);
+    }
+
     glUniformMatrix4fv(shader.get_uniform_location("projection"), 
                        1, GL_FALSE, glm::value_ptr(projection));
 }

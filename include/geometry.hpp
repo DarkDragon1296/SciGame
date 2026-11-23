@@ -51,9 +51,6 @@ struct Box { // TODO: hide values
     }
 };
 
-int comp_z(const std::pair<size_t, float> &a,
-           const std::pair<size_t, float> &b); /* TODO: Move that function anywhere */
-
 class SortValue {
     std::vector<std::pair<size_t, float>> data{};
 
@@ -65,10 +62,6 @@ class SortValue {
 
     size_t get_index(const size_t &i) const & {
         return data[i].first;
-    }
-
-    void sort(void) {
-        std::sort(data.begin(), data.end(), comp_z);
     }
 
     void clear(void) {

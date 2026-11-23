@@ -1,4 +1,5 @@
 #include "Renderer.hpp"
+#include "additional_math.hpp"
 
 namespace render {
 
@@ -8,9 +9,11 @@ Renderer::Renderer(TrBatch &&triangles_, IntTrBatch &&int_tr_,
       int_tr{std::move(int_tr_)},
       int_seg{std::move(int_seg_)},
       camera{camera_},
-      shader{std::move(shader_)}
+      shader{std::move(shader_)},
+      saved_window_aspect{static_cast<float>(WINDOW_INIT_HEIGHT) /
+                          static_cast<float>(WINDOW_INIT_WIDTH)}
 {
-    configure_gl_state  ();
+    configure_gl_state();
     shader.use();
     init_matrices();
 }
@@ -48,7 +51,15 @@ void Renderer::apply_camera() const {
 }
 
 void Renderer::init_matrices() const {
-    glm::mat4 projection = glm::ortho(-2.0f, 2.0f, -2.0f, 2.0f,
+    const float aspect = static_cast<float>(WINDOW_INIT_HEIGHT) /
+                         static_cast<float>(WINDOW_INIT_WIDTH);
+    const float zoom = camera.get_zoom();
+    const float resolution = 9.0f / 16.0f;
+    const float zoom_resolution = zoom * resolution;
+
+    glm::mat4 projection = glm::ortho(-zoom_resolution / aspect,
+                                       zoom_resolution / aspect,
+                                      -zoom_resolution, zoom_resolution,
                                       -100.0f, 100.0f);
 
     glm::mat4 model = glm::mat4(1.0f);
@@ -61,29 +72,33 @@ void Renderer::init_matrices() const {
                        1, GL_FALSE, glm::value_ptr(projection));
 }
 
-void Renderer::update_camera(GLFWwindow *window) const { // if window don't resize -- skip it
+void Renderer::update_camera(GLFWwindow *window) {
     int width, height;
     glfwGetWindowSize(window, &width, &height);
     const float aspect = static_cast<float>(height) / static_cast<float>(width);
-    float zoom = camera.get_zoom();
-    float zoom_aspect = zoom * aspect;
 
-// if 16x9 screen 
-    glm::mat4 projection;
-    float resolution = 9.0f / 16.0f;
-    float zoom_resolution = zoom * resolution;
+    if (!addmath::is_zero(aspect - saved_window_aspect)) {
+        saved_window_aspect = aspect;
+        const float zoom = camera.get_zoom();
+        const float zoom_aspect = zoom * aspect;
 
-    if (aspect > resolution) {
-        projection = glm::ortho(-zoom_resolution / aspect,
-                                 zoom_resolution / aspect, -zoom_resolution,
-                                 zoom_resolution, -100.0f, 100.0f);
-    } else {
-        projection = glm::ortho(-zoom, zoom, -zoom_aspect, zoom_aspect,
-                                -100.0f, 100.0f);
+    // if 16x9 screen 
+        glm::mat4 projection;
+        const float resolution = 9.0f / 16.0f;
+        const float zoom_resolution = zoom * resolution;
+
+        if (aspect > resolution) {
+            projection = glm::ortho(-zoom_resolution / aspect,
+                                     zoom_resolution / aspect, -zoom_resolution,
+                                     zoom_resolution, -100.0f, 100.0f);
+        } else {
+            projection = glm::ortho(-zoom, zoom, -zoom_aspect, zoom_aspect,
+                                    -100.0f, 100.0f);
+        }
+
+        glUniformMatrix4fv(shader.get_uniform_location("projection"), 
+                           1, GL_FALSE, glm::value_ptr(projection));
     }
-
-    glUniformMatrix4fv(shader.get_uniform_location("projection"), 
-                       1, GL_FALSE, glm::value_ptr(projection));
 }
 
 }

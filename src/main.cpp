@@ -58,6 +58,8 @@ int run_app() {
         Shader{vshader_path, fshader_path},
     };
 
+    renderer.camera.set_zoom(5.0f);
+
     while (!glfwWindowShouldClose(window.get())) {
         process_input(window, renderer.camera);
 

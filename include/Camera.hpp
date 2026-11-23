@@ -6,12 +6,6 @@
 namespace render {
 
 class Camera {
-    public:
-    Camera() :   dir(glm::normalize(target - pos)),
-               right(glm::normalize(glm::cross(dir, abs_up))),
-                  up(glm::normalize(glm::cross(right, dir))),
-                view(glm::lookAt(pos, pos + dir, up)) {}
-
     float speed{0.1f};
     float zoom{1.0f};
 
@@ -22,6 +16,28 @@ class Camera {
     glm::vec3 right;
     glm::vec3 up;
     glm::mat4 view;
+
+    public:
+    Camera() :   dir(glm::normalize(target - pos)),
+               right(glm::normalize(glm::cross(dir, abs_up))),
+                  up(glm::normalize(glm::cross(right, dir))),
+                view(glm::lookAt(pos, pos + dir, up)) {}
+
+    inline const glm::vec3 get_up() {
+        return abs_up;
+    }
+
+    inline const glm::vec3 get_right() {
+        return right;
+    }
+
+    inline const glm::mat4 &get_view_mat() const {
+        return view;
+    }
+
+    inline const float &get_speed() const {
+        return speed;
+    }
 
     inline void mv(glm::vec3 mv) {
         pos += mv;

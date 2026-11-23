@@ -19,6 +19,7 @@ class Renderer {
     Camera camera;
     Shader shader;
     float saved_window_aspect;
+    float saved_window_zoom;
 
     Renderer(TrBatch &&triangles_, IntTrBatch &&int_tr_, IntSegBatch &&int_seg_,
              Camera camera_, Shader &&shader_); 

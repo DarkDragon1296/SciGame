@@ -11,7 +11,8 @@ Renderer::Renderer(TrBatch &&triangles_, IntTrBatch &&int_tr_,
       camera{camera_},
       shader{std::move(shader_)},
       saved_window_aspect{static_cast<float>(WINDOW_INIT_HEIGHT) /
-                          static_cast<float>(WINDOW_INIT_WIDTH)}
+                          static_cast<float>(WINDOW_INIT_WIDTH)},
+      saved_window_zoom{camera_.get_zoom()}
 {
     configure_gl_state();
     shader.use();
@@ -47,7 +48,7 @@ void Renderer::configure_gl_state() const {
 
 void Renderer::apply_camera() const {
     glUniformMatrix4fv(shader.get_uniform_location("view"), 
-                       1, GL_FALSE, glm::value_ptr(camera.view));
+                       1, GL_FALSE, glm::value_ptr(camera.get_view_mat()));
 }
 
 void Renderer::init_matrices() const {
@@ -77,8 +78,12 @@ void Renderer::update_camera(GLFWwindow *window) {
     glfwGetWindowSize(window, &width, &height);
     const float aspect = static_cast<float>(height) / static_cast<float>(width);
 
-    if (!addmath::is_zero(aspect - saved_window_aspect)) {
+    if (!addmath::is_zero(aspect - saved_window_aspect) ||
+        !addmath::is_zero(camera.get_zoom() - saved_window_zoom))
+    {
         saved_window_aspect = aspect;
+        saved_window_zoom = camera.get_zoom();
+
         const float zoom = camera.get_zoom();
         const float zoom_aspect = zoom * aspect;
 

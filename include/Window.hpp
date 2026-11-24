@@ -1,3 +1,5 @@
+/* TODO: Rename HDTV to aspect ratio */
+
 #pragma once
 
 #include <GLFW/glfw3.h>

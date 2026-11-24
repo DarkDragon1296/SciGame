@@ -86,7 +86,7 @@ void Renderer::update_camera(Window &window) {
 
         const float zoom = camera.get_zoom();
         const float zoom_aspect = zoom * aspect;
-        float resolution;
+        float resolution; // TODO: it should be equals w / h (not h / w)
 
         switch (window.get_hdtv())
         {

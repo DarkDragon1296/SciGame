@@ -8,6 +8,9 @@
 namespace render {
 
 class Renderer {
+    float saved_window_aspect;
+    float saved_window_zoom;
+
     using TrBatch    = RenderableBatch<gmt::Triangle,  GL_TRIANGLES>;
     using IntTrBatch = RenderableBatch<gmt::Triangle,  GL_TRIANGLES>;
     using IntSegBatch  = RenderableBatch<gmt::Segment3D, GL_LINES>;
@@ -18,8 +21,6 @@ class Renderer {
     IntSegBatch int_seg;
     Camera camera;
     Shader shader;
-    float saved_window_aspect;
-    float saved_window_zoom;
 
     Renderer(TrBatch &&triangles_, IntTrBatch &&int_tr_, IntSegBatch &&int_seg_,
              Camera camera_, Shader &&shader_); 

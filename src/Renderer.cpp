@@ -73,9 +73,9 @@ void Renderer::init_matrices() const {
                        1, GL_FALSE, glm::value_ptr(projection));
 }
 
-void Renderer::update_camera(GLFWwindow *window) {
+void Renderer::update_camera(Window &window) {
     int width, height;
-    glfwGetWindowSize(window, &width, &height);
+    glfwGetWindowSize(window.get(), &width, &height);
     const float aspect = static_cast<float>(height) / static_cast<float>(width);
 
     if (!addmath::is_zero(aspect - saved_window_aspect) ||
@@ -86,10 +86,35 @@ void Renderer::update_camera(GLFWwindow *window) {
 
         const float zoom = camera.get_zoom();
         const float zoom_aspect = zoom * aspect;
+        float resolution;
 
-    // if 16x9 screen 
+        switch (window.get_hdtv())
+        {
+        case HDTV::NONE:
+            return;
+        case HDTV::HDTV_16_10:
+            resolution = 10.0f / 16.0f;
+            break;
+        case HDTV::HDTV_16_9:
+            resolution = 9.0f / 16.0f;
+            break;
+        case HDTV::HDTV_21_9:
+            resolution = 9.0f / 21.0f;
+            break;
+        case HDTV::HDTV_32_9:
+            resolution = 9.0f / 32.0f;
+            break;
+        case HDTV::HDTV_3_2:
+            resolution = 2.0f / 3.0f;
+            break;
+        case HDTV::HDTV_4_3:
+            resolution = 3.0f / 4.0f;
+            break;
+        default:
+            return;
+        }
+
         glm::mat4 projection;
-        const float resolution = 9.0f / 16.0f;
         const float zoom_resolution = zoom * resolution;
 
         if (aspect > resolution) {

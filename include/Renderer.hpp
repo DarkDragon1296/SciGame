@@ -25,7 +25,7 @@ class Renderer {
              Camera camera_, Shader &&shader_); 
 
     void draw() const;
-    void update_camera(GLFWwindow *window);
+    void update_camera(Window &window);
     void clear() const;
 
     private:

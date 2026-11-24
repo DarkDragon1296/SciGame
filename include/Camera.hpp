@@ -7,9 +7,10 @@ namespace render {
 
 class Camera {
     float zoom{1.0f};
+    float speed{0.1f};
 
     glm::vec3 abs_up{0.0f, 1.0f, 0.0f};
-    glm::vec3 target{0.0f, 0.0f, 1.0f}; // TODO: del
+    glm::vec3 target{0.0f, 0.0f, 1.0f};
     glm::vec3 pos   {0.0f, 0.0f, 10.0f};
     glm::vec3 dir;
     glm::vec3 right;
@@ -17,7 +18,6 @@ class Camera {
     glm::mat4 view;
 
     public:
-    float speed{0.1f};
     Camera() :   dir(glm::normalize(target - pos)),
                right(glm::normalize(glm::cross(dir, abs_up))),
                   up(glm::normalize(glm::cross(right, dir))),

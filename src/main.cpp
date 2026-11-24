@@ -36,7 +36,8 @@ int run_app() {
     objs.tr_data.push_tr(tr);
 
     std::optional<Window> opt = Window::create(WINDOW_INIT_WIDTH,
-                                               WINDOW_INIT_HEIGHT, "SciGame");
+                                               WINDOW_INIT_HEIGHT, "SciGame",
+                                               HDTV::HDTV_16_9);
 
     if (!opt.has_value()) {
         std::cout << "Failed to initialize window" << std::endl;
@@ -64,7 +65,7 @@ int run_app() {
         process_input(window, renderer.camera);
 
         renderer.clear();
-        renderer.update_camera(window.get());
+        renderer.update_camera(window);
         renderer.draw();
 
         glfwSwapBuffers(window.get());

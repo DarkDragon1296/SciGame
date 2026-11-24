@@ -4,11 +4,10 @@
 namespace render {
 
 Renderer::Renderer(TrBatch &&triangles_, IntTrBatch &&int_tr_,
-    IntSegBatch &&int_seg_, Camera camera_, Shader &&shader_) 
+    IntSegBatch &&int_seg_, Camera &camera_, Shader &&shader_) 
     : triangles{std::move(triangles_)},
       int_tr{std::move(int_tr_)},
       int_seg{std::move(int_seg_)},
-      camera{camera_},
       shader{std::move(shader_)},
       saved_window_aspect{static_cast<float>(WINDOW_INIT_HEIGHT) /
                           static_cast<float>(WINDOW_INIT_WIDTH)},
@@ -16,7 +15,7 @@ Renderer::Renderer(TrBatch &&triangles_, IntTrBatch &&int_tr_,
 {
     configure_gl_state();
     shader.use();
-    init_matrices();
+    init_matrices(camera_);
 }
 
 void Renderer::clear() const {
@@ -24,9 +23,9 @@ void Renderer::clear() const {
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
 
-void Renderer::draw() const {
+void Renderer::draw(const Camera &camera) const {
     shader.use();
-    apply_camera();
+    apply_camera(camera);
 
     glEnable(GL_POLYGON_OFFSET_FILL);
     glPolygonOffset(1.0f, 8.0f);
@@ -46,12 +45,12 @@ void Renderer::configure_gl_state() const {
     glEnable(GL_LINE_SMOOTH);
 }
 
-void Renderer::apply_camera() const {
+void Renderer::apply_camera(const Camera &camera) const {
     glUniformMatrix4fv(shader.get_uniform_location("view"), 
                        1, GL_FALSE, glm::value_ptr(camera.get_view_mat()));
 }
 
-void Renderer::init_matrices() const {
+void Renderer::init_matrices(const Camera &camera) const {
     const float aspect = static_cast<float>(WINDOW_INIT_HEIGHT) /
                          static_cast<float>(WINDOW_INIT_WIDTH);
     const float zoom = camera.get_zoom();
@@ -66,14 +65,14 @@ void Renderer::init_matrices() const {
     glm::mat4 model = glm::mat4(1.0f);
     model = glm::rotate(model, glm::radians(0.0f), glm::vec3(0.0f, 1.0f, 0.0f));
 
-    apply_camera();
+    apply_camera(camera);
     glUniformMatrix4fv(shader.get_uniform_location("model"), 
                        1, GL_FALSE, glm::value_ptr(model));
     glUniformMatrix4fv(shader.get_uniform_location("projection"), 
                        1, GL_FALSE, glm::value_ptr(projection));
 }
 
-void Renderer::update_camera(Window &window) {
+void Renderer::update_camera(Window &window, const Camera &camera) {
     int width, height;
     glfwGetWindowSize(window.get(), &width, &height);
     const float aspect = static_cast<float>(height) / static_cast<float>(width);

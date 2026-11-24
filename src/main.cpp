@@ -1,4 +1,5 @@
 #include "Renderer.hpp"
+#include "Player.hpp"
 #include "Window.hpp"
 #include <iostream>
 
@@ -51,22 +52,27 @@ int run_app() {
         return EXIT_FAILURE;
     }
 
+    player::Player player = {
+        Camera{},
+        glm::vec3{}
+    };
+
     Renderer renderer = {
         std::move(objs.tr_data.move_tr()),
         std::move(objs.int_tr),
         std::move(objs.int_seg),
-        Camera{},
+        player.camera,
         Shader{vshader_path, fshader_path},
     };
 
-    renderer.camera.set_zoom(5.0f);
+    player.camera.set_zoom(5.0f);
 
     while (!glfwWindowShouldClose(window.get())) {
-        process_input(window, renderer.camera);
+        process_input(window, player.camera);
 
         renderer.clear();
-        renderer.update_camera(window);
-        renderer.draw();
+        renderer.update_camera(window, player.camera);
+        renderer.draw(player.camera);
 
         glfwSwapBuffers(window.get());
         glfwPollEvents();

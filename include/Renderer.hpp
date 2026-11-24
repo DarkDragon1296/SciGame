@@ -19,20 +19,19 @@ class Renderer {
     TrBatch triangles;
     IntTrBatch int_tr;
     IntSegBatch int_seg;
-    Camera camera;
     Shader shader;
 
     Renderer(TrBatch &&triangles_, IntTrBatch &&int_tr_, IntSegBatch &&int_seg_,
-             Camera camera_, Shader &&shader_); 
+             Camera &camera_, Shader &&shader_); 
 
-    void draw() const;
-    void update_camera(Window &window);
+    void draw(const Camera &camera) const;
+    void update_camera(Window &window, const Camera &camera);
     void clear() const;
 
     private:
     void configure_gl_state() const;
-    void init_matrices() const;
-    void apply_camera() const;
+    void init_matrices(const Camera &camera) const;
+    void apply_camera(const Camera &camera) const;
 };
 
 }

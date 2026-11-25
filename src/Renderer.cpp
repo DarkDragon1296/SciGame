@@ -4,7 +4,7 @@
 namespace render {
 
 Renderer::Renderer(TrBatch &&triangles_, IntTrBatch &&int_tr_,
-    IntSegBatch &&int_seg_, Camera &camera_, Shader &&shader_) 
+    IntSegBatch &&int_seg_, Shader &&shader_, const Camera &camera_) 
     : triangles{std::move(triangles_)},
       int_tr{std::move(int_tr_)},
       int_seg{std::move(int_seg_)},
@@ -85,7 +85,7 @@ void Renderer::update_camera(Window &window, const Camera &camera) {
 
         const float zoom = camera.get_zoom();
         const float zoom_aspect = zoom * aspect;
-        float resolution; // TODO: it should be equals w / h (not h / w)
+        float resolution; // TODO: it should be equals w / h  (not h / w)
 
         switch (window.get_hdtv())
         {

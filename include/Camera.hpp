@@ -1,6 +1,5 @@
 #pragma once
 
-#include "Window.hpp"
 #include <glm/ext.hpp>
 
 namespace render {
@@ -27,15 +26,11 @@ class Camera {
     inline const glm::vec3 &get_up() const;
     inline const glm::vec3 &get_right() const;
     inline const glm::mat4 &get_view_mat() const;
-    inline float get_speed() const;
-    inline void set_speed(float speed_);
     inline float get_zoom() const;
     inline void set_zoom(float zoom_);
     inline void mv(glm::vec3 vec);
     inline void tp(glm::vec3 vec);
 };
-
-void process_input(Window &window, Camera &cam);
 
 inline const glm::vec3 &Camera::get_pos() const {
     return pos;
@@ -51,14 +46,6 @@ inline const glm::vec3 &Camera::get_right() const {
 
 inline const glm::mat4 &Camera::get_view_mat() const {
     return view;
-}
-
-inline float Camera::get_speed() const {
-    return speed;
-}
-
-inline void Camera::set_speed(float speed_) {
-    speed = speed_;
 }
 
 inline float Camera::get_zoom() const {

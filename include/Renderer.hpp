@@ -3,13 +3,12 @@
 #include "RenderableBatch.hpp"
 #include "Camera.hpp"
 #include "Shader.hpp"
+#include "Window.hpp"
 #include "geometry.hpp"
 
 namespace render {
 
 class Renderer {
-    float saved_window_aspect;
-    float saved_window_zoom;
 
     using TrBatch    = RenderableBatch<gmt::Triangle,  GL_TRIANGLES>;
     using IntTrBatch = RenderableBatch<gmt::Triangle,  GL_TRIANGLES>;
@@ -20,9 +19,11 @@ class Renderer {
     IntTrBatch int_tr;
     IntSegBatch int_seg;
     Shader shader;
+    float saved_window_aspect; // TODO: hide it
+    float saved_window_zoom;
 
     Renderer(TrBatch &&triangles_, IntTrBatch &&int_tr_, IntSegBatch &&int_seg_,
-             Camera &camera_, Shader &&shader_); 
+             Shader &&shader_, const Camera &camera_); 
 
     void draw(const Camera &camera) const;
     void update_camera(Window &window, const Camera &camera);

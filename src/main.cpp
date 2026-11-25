@@ -7,6 +7,7 @@ const char *vshader_path = "src/shaders/vertex_shader.vs";
 const char *fshader_path = "src/shaders/fragment_shader.fs";
 
 using namespace render;
+using namespace player;
 using namespace gmt;
 
 int run_app();
@@ -61,14 +62,14 @@ int run_app() {
         std::move(objs.tr_data.move_tr()),
         std::move(objs.int_tr),
         std::move(objs.int_seg),
-        player.camera,
         Shader{vshader_path, fshader_path},
+        player.camera
     };
 
     player.camera.set_zoom(5.0f);
 
     while (!glfwWindowShouldClose(window.get())) {
-        process_input(window, player.camera);
+        process_input(window, player);
 
         renderer.clear();
         renderer.update_camera(window, player.camera);

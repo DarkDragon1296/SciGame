@@ -5,7 +5,7 @@
 
 namespace player {
 
-class Player {
+class Player { // TODO: add constructor
     public:
     render::Camera camera;
     glm::vec3 pos{0.0f, 0.0f, 0.0f};

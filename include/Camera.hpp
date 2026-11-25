@@ -8,8 +8,8 @@ class Camera {
     float zoom{1.0f};
 
     glm::vec3 abs_up{0.0f, 1.0f, 0.0f};
-    glm::vec3 target{0.0f, 0.0f, 1.0f};
-    glm::vec3 pos   {0.0f, 0.0f, 10.0f};
+    glm::vec3 target{0.0f, 0.0f, 0.0f};
+    glm::vec3 pos   {0.0f, 0.0f, 1.0f};
     glm::vec3 dir;
     glm::vec3 right;
     glm::vec3 up;
@@ -55,7 +55,7 @@ inline void Camera::set_zoom(float zoom_) {
     zoom = zoom_;
 }
 
-inline void Camera::mv(glm::vec3 vec) {
+inline void Camera::mv(glm::vec3 vec) { // TODO: it should be 2d
     pos += vec;
     view = glm::lookAt(pos, pos + dir, up); 
 }

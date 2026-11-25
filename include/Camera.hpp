@@ -6,7 +6,6 @@ namespace render {
 
 class Camera {
     float zoom{1.0f};
-    float speed{0.1f};
 
     glm::vec3 abs_up{0.0f, 1.0f, 0.0f};
     glm::vec3 target{0.0f, 0.0f, 1.0f};

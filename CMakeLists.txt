@@ -73,7 +73,7 @@ target_sources(
 
   PRIVATE
     src/main.cpp src/Window.cpp src/glad.cpp src/Renderer.cpp src/Shader.cpp
-    src/Camera.cpp src/Player.cpp
+    src/Player.cpp
 )
 
 target_link_libraries(

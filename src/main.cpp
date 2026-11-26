@@ -44,7 +44,7 @@ int run_app() {
     }
 
     player::Player player = {
-        Camera{},
+        Camera{glm::vec2{0.0f, 0.0f}},
         glm::vec3{}
     };
 
@@ -53,7 +53,7 @@ int run_app() {
 
     while (!glfwWindowShouldClose(window.get())) {
         ObjsData objs{};
-        w += 0.01f;
+        w += 0.001f;
         plg.set_width(w);
         plg.add_rot(0.01f);
         plg.append_to(objs.tr_data);

@@ -118,5 +118,4 @@ inline void Polygon::set_polygon(const glm::vec3 &p, float w, float h, float r)
     calc_trs();
 }
 
-
 } // namespace gmt

@@ -8,7 +8,7 @@
 
 namespace render {
 
-enum class HDTV {
+enum class HDTV { // TODO: rename it
     NONE,
     HDTV_16_9,
     HDTV_16_10,

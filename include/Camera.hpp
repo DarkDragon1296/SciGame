@@ -1,7 +1,7 @@
 #pragma once
 
-#include <glm/ext.hpp>
-
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 namespace render {
 
 class Camera {
@@ -42,7 +42,7 @@ inline void Camera::set_zoom(float zoom_) {
     zoom = zoom_;
 }
 
-inline void Camera::mv(glm::vec2 vec) { // TODO: it should be 2d
+inline void Camera::mv(glm::vec2 vec) {
     pos += vec;
     view = calc_view(pos);
 }

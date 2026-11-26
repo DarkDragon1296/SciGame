@@ -8,7 +8,7 @@ namespace player {
 class Player { // TODO: add constructor
     public:
     render::Camera camera;
-    glm::vec3 pos{0.0f, 0.0f, 0.0f};
+    glm::vec3 pos{0.0f, 0.0f, 0.0f}; //TODO: Rewrite to 2d
     float speed{0.1f};
 
     inline void mv(glm::vec3 vec);

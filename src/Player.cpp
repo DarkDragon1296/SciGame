@@ -3,6 +3,10 @@
 
 namespace player {
 
+// TODO: rewrite to player
+// TODO: connect camera and player
+// TODO: add ability to read clicks
+// TODO: add enum to different keys (like KEYS_MOVE_UP = GLWF_KEY_W)
 void process_input(render::Window &window, Player &player) {
     if (glfwGetKey(window.get(), GLFW_KEY_ESCAPE) == GLFW_PRESS)
         glfwSetWindowShouldClose(window.get(), true);

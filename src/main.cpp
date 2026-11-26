@@ -12,6 +12,8 @@ using namespace gmt;
 
 int run_app();
 
+/* TODO: Add lua scripts (~ o ~) */
+
 int main() {
     if (glfwInit() == GLFW_FALSE) {
         std::cout << "Failed to inialialize GLFW" << std::endl;

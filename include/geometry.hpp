@@ -36,25 +36,7 @@ class Polygon {
     float height;
     float rotr;
 
-    public:
-    Polygon(glm::vec3 &&pos_, float width_, float height_, float rotr_) // TODO: .cpp
-           : pos{pos_}, width{width_}, height{height_}, rotr{rotr_}
-    {
-        set_polygon(width, height, rotr); // TODO: I don't like it
-    }
-
-    inline float get_width() const; // TODO: write realization
-    inline float get_height() const;
-    inline float get_rot() const;
-    inline void set_width(float width);
-    inline void set_height(float height);
-    inline void set_size(float width, float height);
-
-    inline void set_polygon(float w, float h, float r) {
-        width = w;
-        height = h;
-        rotr = r;
-
+    inline void calc_trs() {
         float w_hf = width  / 2.0f;
         float h_hf = height / 2.0f;
         float cos_w_hf = w_hf * std::cos(rotr);
@@ -75,12 +57,67 @@ class Polygon {
         tr[1].dots[2] = tr[0].dots[1];
     }
 
-    inline void set_rot(float rot);
-
-    inline void add_rot(float rot) {
-        set_polygon(width, height, rotr + rot);
+    public:
+    Polygon(glm::vec3 &&pos_, float width_, float height_, float rotr_) // TODO: .cpp
+           : pos{pos_}, width{width_}, height{height_}, rotr{rotr_}
+    {
+        calc_trs();
     }
 
+    inline glm::vec3 get_pos() const {
+        return pos;
+    }
+    inline float get_width() const {
+        return width;
+    }
+    inline float get_height() const {
+        return height;
+    }
+    inline float get_rot() const {
+        return rotr;
+    }
+    inline void set_width(float w) {
+        width = w;
+        calc_trs();
+    }
+    inline void set_height(float h) {
+        height = h;
+        calc_trs();
+    }
+    inline void set_size(float w, float h) {
+        width = w;
+        height = h;
+        calc_trs();
+    }
+    inline void set_rot(float r) {
+        rotr = r;
+        calc_trs();
+    }
+    inline void add_rot(float dr) {
+        rotr += dr;
+        calc_trs();
+    }
+    inline void set_pos(const glm::vec3 &p) {
+        pos = p;
+        calc_trs();
+    }
+    inline void add_pos(const glm::vec3 &p) {
+        pos += p;
+        calc_trs();
+    }
+    inline void set_geometry(float w, float h, float r) {
+        width = w;
+        height = h;
+        rotr = r;
+        calc_trs();
+    }
+    inline void set_polygon(const glm::vec3 &p, float w, float h, float r) {
+        pos = p;
+        width = w;
+        height = h;
+        rotr = r;
+        calc_trs();
+    }
     void append_to(TrData &tr_data) const {
         tr_data.push_tr(tr[0]);
         tr_data.push_tr(tr[1]);

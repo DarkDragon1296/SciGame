@@ -48,11 +48,13 @@ int run_app() {
         glm::vec3{}
     };
 
-
+    float w = 0.1f;
     player.camera.set_zoom(5.0f);
 
     while (!glfwWindowShouldClose(window.get())) {
         ObjsData objs{};
+        w += 0.01f;
+        plg.set_width(w);
         plg.add_rot(0.01f);
         plg.append_to(objs.tr_data);
         Renderer renderer = {
@@ -60,7 +62,6 @@ int run_app() {
             Shader{vshader_path, fshader_path},
             player.camera
         };
-
 
         process_input(window, player);
 

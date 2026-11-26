@@ -14,7 +14,11 @@ class Polygon {
     inline void calc_trs();
 
     public:
-    Polygon(glm::vec3 &&pos_, float width_, float height_, float rotr_);
+    Polygon(glm::vec3 &&pos_, float width_, float height_, float rotr_)
+           : pos{pos_}, width{width_}, height{height_}, rotr{rotr_}
+    {
+        calc_trs();
+    }
 
     inline const glm::vec3 &get_pos() const;
     inline float get_width() const;
@@ -29,14 +33,12 @@ class Polygon {
     inline void add_pos(const glm::vec3 &p);
     inline void set_geometry(float w, float h, float r);
     inline void set_polygon(const glm::vec3 &p, float w, float h, float r);
-    void append_to(TrData &tr_data) const;
-};
 
-Polygon::Polygon(glm::vec3 &&pos_, float width_, float height_, float rotr_)
-       : pos{pos_}, width{width_}, height{height_}, rotr{rotr_}
-{
-    calc_trs();
-}
+    void append_to(TrData &tr_data) const {
+        tr_data.push_tr(tr[0]);
+        tr_data.push_tr(tr[1]);
+    }
+};
 
 inline void Polygon::calc_trs() {
     float w_hf = width  / 2.0f;
@@ -115,5 +117,6 @@ inline void Polygon::set_polygon(const glm::vec3 &p, float w, float h, float r)
     rotr = r;
     calc_trs();
 }
+
 
 } // namespace gmt

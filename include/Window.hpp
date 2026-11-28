@@ -1,5 +1,3 @@
-/* TODO: Rename HDTV to aspect ratio */
-
 #pragma once
 
 #include <GLFW/glfw3.h>
@@ -8,14 +6,14 @@
 
 namespace render {
 
-enum class HDTV { // TODO: rename it
-    NONE,
-    HDTV_16_9,
-    HDTV_16_10,
-    HDTV_21_9,
-    HDTV_32_9,
-    HDTV_3_2,
-    HDTV_4_3
+enum class AspectRatio {
+    AR_NONE,
+    AR_16_9,
+    AR_16_10,
+    AR_21_9,
+    AR_32_9,
+    AR_3_2,
+    AR_4_3
 };
 
 enum WindowProperties {
@@ -32,29 +30,29 @@ class Window {
     };
 
     std::unique_ptr<GLFWwindow, WindowDeleter> handle; 
-    HDTV hdtv{HDTV::NONE};
+    AspectRatio aspect_ratio{AspectRatio::AR_NONE};
 
     public:
     /// Also calls glfwMakeContextCurrent 
     /// on the handle if successfully inited 
     static std::optional<Window> create(int width, int height,
-                                        const char *name, HDTV hdtv_);
+                                        const char *name, AspectRatio aspect_ratio_);
 
     /// I trust that the programmer will use this function responsibly
     inline GLFWwindow *get() {
         return handle.get();
     }
 
-    inline HDTV get_hdtv() const {
-        return hdtv;
+    inline AspectRatio get_aspect_ratio() const {
+        return aspect_ratio;
     }
 
-    inline void set_hdtv(HDTV hdtv_) {
-        hdtv = hdtv_;
+    inline void set_aspect_ratio(AspectRatio aspect_ratio_) {
+        aspect_ratio = aspect_ratio_;
     }
 
     private:
-    Window(int width, int height, const char *name, HDTV hdtv_);
+    Window(int width, int height, const char *name, AspectRatio aspect_ratio_);
 };
 
 }

@@ -31,7 +31,7 @@ int run_app() {
 
     std::optional<Window> opt = Window::create(WINDOW_INIT_WIDTH,
                                                WINDOW_INIT_HEIGHT, "SciGame",
-                                               HDTV::HDTV_16_9);
+                                               AspectRatio::AR_16_9);
 
     if (!opt.has_value()) {
         std::cout << "Failed to initialize window" << std::endl;

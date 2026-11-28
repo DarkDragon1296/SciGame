@@ -83,26 +83,26 @@ void Renderer::update_camera(Window &window, const Camera &camera) {
         const float zoom_aspect = zoom * aspect;
         float resolution; // TODO: it should be equals w / h  (not h / w)
 
-        switch (window.get_hdtv())
+        switch (window.get_aspect_ratio())
         {
-        case HDTV::NONE:
+        case AspectRatio::AR_NONE:
             return;
-        case HDTV::HDTV_16_10:
+        case AspectRatio::AR_16_10:
             resolution = 10.0f / 16.0f;
             break;
-        case HDTV::HDTV_16_9:
+        case AspectRatio::AR_16_9:
             resolution = 9.0f / 16.0f;
             break;
-        case HDTV::HDTV_21_9:
+        case AspectRatio::AR_21_9:
             resolution = 9.0f / 21.0f;
             break;
-        case HDTV::HDTV_32_9:
+        case AspectRatio::AR_32_9:
             resolution = 9.0f / 32.0f;
             break;
-        case HDTV::HDTV_3_2:
+        case AspectRatio::AR_3_2:
             resolution = 2.0f / 3.0f;
             break;
-        case HDTV::HDTV_4_3:
+        case AspectRatio::AR_4_3:
             resolution = 3.0f / 4.0f;
             break;
         default:

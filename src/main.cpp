@@ -26,8 +26,8 @@ int main() {
 }
 
 int run_app() {
-
-    Polygon plg{glm::vec3(0.0f, 0.0f, 0.0f), 1.0f, 2.0f, 0.0f};
+    Chunk chunk;
+    ObjsData objs{};
 
     std::optional<Window> opt = Window::create(WINDOW_INIT_WIDTH,
                                                WINDOW_INIT_HEIGHT, "SciGame",
@@ -50,21 +50,25 @@ int run_app() {
         glm::vec3{}
     };
 
-    float w = 0.1f;
+    const size_t CS = static_cast<size_t>(TileProperties::TP_CHUNK_SIZE);
+    for (size_t i = 0; i < CS; i++) {
+        for (size_t j = 0; j < CS; j++) {
+            if (i * i + j * j < CS * CS)
+                chunk.set(i, j, TileTypes::TT_GREEN);
+        }
+    }
+
+    chunk.append_to(objs.tr_data);
+
+    Renderer renderer = {
+        std::move(objs.tr_data.move_tr()),
+        Shader{vshader_path, fshader_path},
+        player.camera
+    };
+
     player.camera.set_zoom(5.0f);
 
     while (!glfwWindowShouldClose(window.get())) {
-        ObjsData objs{};
-        w += 0.001f;
-        plg.set_width(w);
-        plg.add_rot(0.01f);
-        plg.append_to(objs.tr_data);
-        Renderer renderer = {
-            std::move(objs.tr_data.move_tr()),
-            Shader{vshader_path, fshader_path},
-            player.camera
-        };
-
         process_input(window, player);
 
         renderer.clear();

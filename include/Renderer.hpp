@@ -10,7 +10,7 @@ namespace render {
 
 class Renderer {
 
-    using TrBatch    = RenderableBatch<gmt::Triangle,  GL_TRIANGLES>;
+    using TrBatch = RenderableBatch<gmt::Triangle,  GL_TRIANGLES>;
 
     public:
     TrBatch triangles;

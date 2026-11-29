@@ -1,4 +1,3 @@
-// TODO: rename file
 #pragma once
 
 #include "Triangle.hpp"
@@ -43,7 +42,7 @@ inline TileTypes Chunk::get(size_t x, size_t y) {
     return tiles[x][y].type;
 }
 
-inline void Chunk::append_to(TrData &tr_data) {
+inline void Chunk::append_to(TrData &tr_data) { // TODO: .cpp
     const float TS = static_cast<float>(TileProperties::TP_TILE_SIZE);
     const size_t CS = static_cast<size_t>(TileProperties::TP_CHUNK_SIZE);
     Triangle tr;

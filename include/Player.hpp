@@ -5,25 +5,28 @@
 
 namespace player {
 
-class Player { // TODO: add constructor
-    public:
-    render::Camera camera;
-    glm::vec3 pos{0.0f, 0.0f, 0.0f}; //TODO: Rewrite to 2d
-    float speed{0.1f};
+class Player {
+    glm::vec2 pos;
+    float speed;
 
-    inline void mv(glm::vec3 vec);
-    inline void tp(glm::vec3 vec);
+    public:
+    render::Camera camera; // TODO: hide to private
+
+    Player(glm::vec2 &&pos_) : pos{pos_}, speed{0.1f}, camera {pos_} {}
+
+    inline void mv(glm::vec2 vec);
+    inline void tp(glm::vec2 vec);
     inline void set_speed(float speed_);
     inline float get_speed() const;
 };
 
 void process_input(render::Window &window, Player &player);
 
-inline void Player::mv(glm::vec3 vec) {
+inline void Player::mv(glm::vec2 vec) {
     pos += vec;
 }
 
-inline void Player::tp(glm::vec3 vec) {
+inline void Player::tp(glm::vec2 vec) {
     pos = vec;
 }
 

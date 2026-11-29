@@ -45,10 +45,7 @@ int run_app() {
         return EXIT_FAILURE;
     }
 
-    player::Player player = {
-        Camera{glm::vec2{0.0f, 0.0f}},
-        glm::vec3{}
-    };
+    player::Player player(glm::vec2{10.0f, 0.0f});
 
     const size_t CS = static_cast<size_t>(TileProperties::TP_CHUNK_SIZE);
     for (size_t i = 0; i < CS; i++) {

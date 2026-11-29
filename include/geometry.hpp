@@ -2,6 +2,7 @@
 
 #include "Polygon.hpp"
 #include "tile.hpp"
+
 namespace gmt {
 
 struct ObjsData {

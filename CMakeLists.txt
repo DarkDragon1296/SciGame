@@ -72,8 +72,8 @@ target_sources(
   ${PROJECT_NAME}
 
   PRIVATE
-    src/main.cpp src/Window.cpp src/glad.cpp src/Renderer.cpp src/Shader.cpp
-    src/Player.cpp
+    src/glad.cpp   src/main.cpp src/Player.cpp src/Renderer.cpp
+    src/Shader.cpp src/tile.cpp src/Window.cpp
 )
 
 target_link_libraries(

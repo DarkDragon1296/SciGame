@@ -1,6 +1,7 @@
 #include "Renderer.hpp"
 #include "Player.hpp"
 #include "Window.hpp"
+#include "stb_image.hpp"
 #include <iostream>
 
 const char *vshader_path = "src/shaders/vertex_shader.vs";
@@ -26,7 +27,7 @@ int main() {
 }
 
 int run_app() {
-    Chunk chunk;
+    Chunk chunk; // TODO: tmp
     ObjsData objs{};
 
     std::optional<Window> opt = Window::create(WINDOW_INIT_WIDTH,
@@ -47,6 +48,7 @@ int run_app() {
 
     player::Player player(glm::vec2{10.0f, 0.0f});
 
+    // TODO: tmp
     const size_t CS = static_cast<size_t>(TileProperties::TP_CHUNK_SIZE);
     for (size_t i = 0; i < CS; i++) {
         for (size_t j = 0; j < CS; j++) {
@@ -54,6 +56,12 @@ int run_app() {
                 chunk.set(i, j, TileTypes::TT_GREEN);
         }
     }
+
+    float tex_coords[] = {
+        0.0f, 0.0f,
+        1.0f, 0.0f,
+        0.0f, 1.0f
+    };
 
     chunk.append_to(objs.tr_data);
 

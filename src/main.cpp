@@ -1,7 +1,10 @@
 #include "Renderer.hpp"
 #include "Player.hpp"
 #include "Window.hpp"
+
+#define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.hpp"
+
 #include <iostream>
 
 const char *vshader_path = "src/shaders/vertex_shader.vs";
@@ -57,11 +60,38 @@ int run_app() {
         }
     }
 
+    // TODO: It will be moved to another file
     float tex_coords[] = {
         0.0f, 0.0f,
         1.0f, 0.0f,
         0.0f, 1.0f
     };
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_BORDER);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_BORDER);
+
+    float border_color[] = {1.0f, 1.0f, 0.0f, 1.0f};
+    glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, border_color);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+                    GL_LINEAR_MIPMAP_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+    int width, height, nr_channels;
+    unsigned char *data = stbi_load("textures/blue.png", &width, &height,
+                                                         &nr_channels, 0);
+
+
+
+    unsigned int texture;
+    glGenTextures(1, &texture);
+    glBindTexture(GL_TEXTURE_2D, texture);
+
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0,
+                 GL_RGB, GL_UNSIGNED_BYTE, data);
+    glGenerateMipmap(GL_TEXTURE_2D);
+
+    stbi_image_free(data);
 
     chunk.append_to(objs.tr_data);
 

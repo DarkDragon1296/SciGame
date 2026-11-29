@@ -18,4 +18,4 @@ bool is_zero(T value) {
     return fabs(value) < epsilon;
 }
 
-}
+} // namespace addmath

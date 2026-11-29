@@ -55,4 +55,4 @@ class Window {
     Window(int width, int height, const char *name, AspectRatio aspect_ratio_);
 };
 
-}
+} // namespace render

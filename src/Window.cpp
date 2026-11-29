@@ -33,4 +33,4 @@ Window::Window(int width, int height, const char *name,
     : handle{glfwCreateWindow(width, height, name, nullptr, nullptr)},
       aspect_ratio{aspect_ratio_} {}
 
-}
+} // namespace render

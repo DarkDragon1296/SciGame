@@ -30,4 +30,4 @@ class Shader {
     void delete_shader();
 };
 
-}
+} // namespace render

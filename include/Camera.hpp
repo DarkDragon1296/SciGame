@@ -52,4 +52,4 @@ inline void Camera::tp(glm::vec2 vec) {
     view = calc_view(pos);
 }
 
-}
+} // namespace render

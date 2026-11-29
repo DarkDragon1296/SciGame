@@ -123,4 +123,4 @@ class RenderableBatch {
     }
 };
 
-}
+} // namespace render

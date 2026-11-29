@@ -126,4 +126,4 @@ void Renderer::update_camera(Window &window, const Camera &camera) {
     }
 }
 
-}
+} // namespace render

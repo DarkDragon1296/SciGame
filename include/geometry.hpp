@@ -3,9 +3,9 @@
 #include "Polygon.hpp"
 #include "tile.hpp"
 
-namespace gmt {
+namespace gmt { 
 
-struct ObjsData {
+struct ObjsData { // TODO: I think that it should have different types of data
     TrData tr_data;
 };
 

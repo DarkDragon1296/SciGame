@@ -30,4 +30,4 @@ class Renderer {
     void apply_camera(const Camera &camera) const;
 };
 
-}
+} // namespace render

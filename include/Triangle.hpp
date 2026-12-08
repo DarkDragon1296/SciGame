@@ -5,16 +5,14 @@
 
 namespace gmt {
 
-struct Verticle { // TODO: 
+struct Verticle { // TODO: 2d?
     glm::vec3 pos;
+    int x;
+    //glm::vec2 texture_pos;
 };
 
 struct Triangle { // TODO: default values
     Verticle dots[3];
-    //float depth;
-    //glm::vec3 dots[3];
-    //glm::vec2 texture[3];
-    //glm::vec3 colors[3];
 };
 
 class TrData {

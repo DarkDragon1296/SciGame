@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Triangle.hpp"
 #include "glad.hpp"
 
 #include <glm/fwd.hpp>
@@ -7,6 +8,9 @@
 #include <vector>
 
 namespace render {
+
+
+/* TODO: I want to have triangles here!!! */
 
 /// T must be a type that consists ONLY and ONLY of glm::vec3's
 /// Since T will be interpreted as an array of float coordinates in 3D
@@ -88,8 +92,7 @@ class RenderableBatch {
             return;
 
         glBindVertexArray(vao);
-        glDrawArrays(MODE, 0, (GLsizei)(batch.size() 
-                                        * (sizeof(T) / sizeof(glm::vec3))));
+        glDrawArrays(MODE, 0, (GLsizei)(batch.size() * 3));
     }
     
     private:
@@ -103,8 +106,8 @@ class RenderableBatch {
         glGenBuffers(1, &vbo);
         bind_buffer_data();
 
-        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE,
-                              3 * sizeof(float), nullptr);
+        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(gmt::Verticle),
+                              reinterpret_cast<void *>(offsetof(gmt::Verticle, pos))); // TODO: Think about unused T
         glEnableVertexAttribArray(0);
     }
 
@@ -115,7 +118,9 @@ class RenderableBatch {
         glBufferData(GL_ARRAY_BUFFER, 
                      (GLsizeiptr)(batch.size() * sizeof(T)), 
                      batch.data(), GL_STATIC_DRAW);
-        //glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(T), (void *)offsetof(T, pos));
+        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(gmt::Verticle),
+                              reinterpret_cast<void *>(offsetof(gmt::Verticle, pos))); // TODO: Think about unused T
+        glEnableVertexAttribArray(0);
     }
 
     void delete_gl_handles() {

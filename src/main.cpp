@@ -2,7 +2,6 @@
 #include "Player.hpp"
 #include "Window.hpp"
 
-#define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.hpp"
 
 #include <iostream>
@@ -49,9 +48,10 @@ int run_app() {
         return EXIT_FAILURE;
     }
 
-    player::Player player(glm::vec2{10.0f, 0.0f});
+    player::Player player(glm::vec2{0.0f, 0.0f});
 
     // TODO: tmp
+    #if 0
     const size_t CS = static_cast<size_t>(TileProperties::TP_CHUNK_SIZE);
     for (size_t i = 0; i < CS; i++) {
         for (size_t j = 0; j < CS; j++) {
@@ -59,37 +59,56 @@ int run_app() {
                 chunk.set(i, j, TileTypes::TT_GREEN);
         }
     }
+    #endif
 
-    // TODO: It will be moved to another file
-    float tex_coords[] = {
-        0.0f, 0.0f,
-        1.0f, 0.0f,
-        0.0f, 1.0f
+    // TODO: I prefer another style
+    float vertices[] = {
+        // positions          // colors           // texture coords
+         0.5f,  0.5f, 0.0f,   1.0f, 0.0f, 0.0f,   1.0f, 1.0f, // top right
+         0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f, // bottom right
+        -0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f,   0.0f, 0.0f  // bottom left
     };
 
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_BORDER);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_BORDER);
+    Triangle tr;
+#if 0
+    tr.depth = 0.0f;
+    tr.dots[0] = glm::vec2(0.0f, 0.0f);
+    tr.dots[1] = glm::vec2(1.0f, 0.0f);
+    tr.dots[2] = glm::vec2(0.0f, 1.0f);
+    tr.dots[0] = glm::vec2(0.0f, 0.0f);
+    tr.texture[0] = glm::vec2(0.0f, 0.0f);
+    tr.texture[1] = glm::vec2(1.0f, 0.0f);
+    tr.texture[2] = glm::vec2(0.0f, 1.0f);
+    tr.colors[0] = glm::vec3(1.0f, 0.0f, 0.0f);
+    tr.colors[1] = glm::vec3(0.0f, 1.0f, 0.0f);
+    tr.colors[2] = glm::vec3(0.0f, 0.0f, 1.0f);
+#endif
 
-    float border_color[] = {1.0f, 1.0f, 0.0f, 1.0f};
-    glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, border_color);
+    tr.dots[0].pos = glm::vec3(0.0f, 0.0f, 0.0f);
+    tr.dots[1].pos = glm::vec3(1.0f, 0.0f, 0.0f);
+    tr.dots[2].pos = glm::vec3(0.0f, 1.0f, 0.0f);
 
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
-                    GL_LINEAR_MIPMAP_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-
-    int width, height, nr_channels;
-    unsigned char *data = stbi_load("textures/blue.png", &width, &height,
-                                                         &nr_channels, 0);
-
-
+    objs.tr_data.push_tr(tr);
 
     unsigned int texture;
     glGenTextures(1, &texture);
     glBindTexture(GL_TEXTURE_2D, texture);
 
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0,
-                 GL_RGB, GL_UNSIGNED_BYTE, data);
-    glGenerateMipmap(GL_TEXTURE_2D);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+    int width, height, nr_channels;
+    stbi_set_flip_vertically_on_load(true);
+    unsigned char *data = stbi_load("textures/blue.png", &width, &height, &nr_channels, 0);
+    if (data) {
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
+        glGenerateMipmap(GL_TEXTURE_2D);
+    } else {
+        std::cout << "Failed to load texture" << std::endl;
+    }
 
     stbi_image_free(data);
 

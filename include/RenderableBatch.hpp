@@ -98,7 +98,7 @@ class RenderableBatch {
 
         // Any way to reduce the occurence of magic numbers?
         glGenVertexArrays(1, &vao);
-        glBindVertexArray(vao);        
+        glBindVertexArray(vao);
 
         glGenBuffers(1, &vbo);
         bind_buffer_data();
@@ -115,6 +115,7 @@ class RenderableBatch {
         glBufferData(GL_ARRAY_BUFFER, 
                      (GLsizeiptr)(batch.size() * sizeof(T)), 
                      batch.data(), GL_STATIC_DRAW);
+        //glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(T), (void *)offsetof(T, pos));
     }
 
     void delete_gl_handles() {

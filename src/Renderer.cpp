@@ -25,6 +25,8 @@ void Renderer::draw(const Camera &camera) const {
     shader.use();
     apply_camera(camera);
 
+    // TODO: Huh, I don't need in intersections
+
     glEnable(GL_POLYGON_OFFSET_FILL);
     glPolygonOffset(1.0f, 8.0f);
     glUniform1i(shader.get_uniform_location("isIntersection"), true);

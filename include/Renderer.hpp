@@ -21,6 +21,9 @@ class Renderer {
     Renderer(TrBatch &&triangles_, Shader &&shader_, const Camera &camera_); 
 
     void draw(const Camera &camera) const;
+
+    // TODO: maybe it should to be renamed and maybe I should to put here 
+    //       realization of texture update
     void update_camera(Window &window, const Camera &camera);
     void clear() const;
 

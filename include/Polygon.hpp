@@ -49,14 +49,14 @@ inline void Polygon::calc_trs() {
     float sin_h_hf = h_hf * std::sin(rotr);
 
     // Math for rotated rectangle
-    tr[0].dots[0] = glm::vec3{pos[0] - cos_w_hf - sin_h_hf,
-                              pos[1] + sin_w_hf - cos_h_hf, pos[2]};
-    tr[0].dots[1] = glm::vec3{pos[0] - cos_w_hf + sin_h_hf,
-                              pos[1] + sin_w_hf + cos_h_hf, pos[2]};
-    tr[0].dots[2] = glm::vec3{pos[0] + cos_w_hf - sin_h_hf,
-                              pos[1] - sin_w_hf - cos_h_hf, pos[2]};
-    tr[1].dots[0] = glm::vec3{pos[0] + cos_w_hf + sin_h_hf,
-                              pos[1] - sin_w_hf + cos_h_hf, pos[2]};
+    tr[0].dots[0].pos = glm::vec3{pos[0] - cos_w_hf - sin_h_hf,
+                                  pos[1] + sin_w_hf - cos_h_hf, pos[2]};
+    tr[0].dots[1].pos = glm::vec3{pos[0] - cos_w_hf + sin_h_hf,
+                                  pos[1] + sin_w_hf + cos_h_hf, pos[2]};
+    tr[0].dots[2].pos = glm::vec3{pos[0] + cos_w_hf - sin_h_hf,
+                                  pos[1] - sin_w_hf - cos_h_hf, pos[2]};
+    tr[1].dots[0].pos = glm::vec3{pos[0] + cos_w_hf + sin_h_hf,
+                                  pos[1] - sin_w_hf + cos_h_hf, pos[2]};
     tr[1].dots[1] = tr[0].dots[2];
     tr[1].dots[2] = tr[0].dots[1];
 }

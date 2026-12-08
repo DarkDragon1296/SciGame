@@ -5,8 +5,16 @@
 
 namespace gmt {
 
-struct Triangle {
-    glm::vec3 dots[3];
+struct Verticle { // TODO: 
+    glm::vec3 pos;
+};
+
+struct Triangle { // TODO: default values
+    Verticle dots[3];
+    //float depth;
+    //glm::vec3 dots[3];
+    //glm::vec2 texture[3];
+    //glm::vec3 colors[3];
 };
 
 class TrData {

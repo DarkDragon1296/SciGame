@@ -15,16 +15,16 @@ void Chunk::append_to(TrData &tr_data) {
                 float i_f = static_cast<float>(i);
                 float j_f = static_cast<float>(j);
 
-                tr.dots[0] = glm::vec3(TS * (i_f + 0.5f),
-                                       TS * (j_f - 0.5f), 0.0f);
-                tr.dots[1] = glm::vec3(TS * (i_f - 0.5f),
-                                       TS * (j_f + 0.5f), 0.0f);
-                tr.dots[2] = glm::vec3(TS * (i_f - 0.5f),
-                                       TS * (j_f - 0.5f), 0.0f);
+                tr.dots[0].pos = glm::vec3(TS * (i_f + 0.5f),
+                                           TS * (j_f - 0.5f), 0.0f);
+                tr.dots[1].pos = glm::vec3(TS * (i_f - 0.5f),
+                                           TS * (j_f + 0.5f), 0.0f);
+                tr.dots[2].pos = glm::vec3(TS * (i_f - 0.5f),
+                                           TS * (j_f - 0.5f), 0.0f);
                 tr_data.push_tr(tr);
 
-                tr.dots[2] = glm::vec3(TS * (i_f + 0.5f),
-                                       TS * (j_f + 0.5f), 0.0f);
+                tr.dots[2].pos = glm::vec3(TS * (i_f + 0.5f),
+                                           TS * (j_f + 0.5f), 0.0f);
                 tr_data.push_tr(tr);
             }
         }

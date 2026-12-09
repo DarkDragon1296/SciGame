@@ -21,11 +21,14 @@ void Renderer::clear() const {
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
 
-void Renderer::draw(const Camera &camera) const {
+void Renderer::draw(const Camera &camera, const GLuint texture) const {
+    //glBindTexture(GL_TEXTURE_2D, texture); // TODO: I think, texture should be at another place
     shader.use();
     apply_camera(camera);
 
     // TODO: Huh, I don't need in intersections
+
+    glUniform1ui(shader.get_uniform_location("ourTexture"), texture);
 
     glEnable(GL_POLYGON_OFFSET_FILL);
     glPolygonOffset(1.0f, 8.0f);
@@ -79,7 +82,7 @@ void Renderer::update_camera(Window &window, const Camera &camera) {
         !addmath::is_zero(camera.get_zoom() - saved_window_zoom))
     {
         saved_window_aspect = aspect;
-        saved_window_zoom = camera.get_zoom();
+        saved_window_zoom = camera.get_zoom(); // TODO: I use get_zoom twice, is it ok?
 
         const float zoom = camera.get_zoom();
         const float zoom_aspect = zoom * aspect;

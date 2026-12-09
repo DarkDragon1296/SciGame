@@ -9,9 +9,6 @@
 
 namespace render {
 
-
-/* TODO: I want to have triangles here!!! */
-
 /// T must be a type that consists ONLY and ONLY of glm::vec3's
 /// Since T will be interpreted as an array of float coordinates in 3D
 template <typename T, GLenum MODE> 
@@ -105,10 +102,6 @@ class RenderableBatch {
 
         glGenBuffers(1, &vbo);
         bind_buffer_data();
-
-        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(gmt::Verticle),
-                              reinterpret_cast<void *>(offsetof(gmt::Verticle, pos))); // TODO: Think about unused T
-        glEnableVertexAttribArray(0);
     }
 
     void bind_buffer_data() {
@@ -119,8 +112,11 @@ class RenderableBatch {
                      (GLsizeiptr)(batch.size() * sizeof(T)), 
                      batch.data(), GL_STATIC_DRAW);
         glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(gmt::Verticle),
-                              reinterpret_cast<void *>(offsetof(gmt::Verticle, pos))); // TODO: Think about unused T
+                              reinterpret_cast<void *>(offsetof(gmt::Verticle, pos)));
         glEnableVertexAttribArray(0);
+        glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(gmt::Verticle),
+                              reinterpret_cast<void *>(offsetof(gmt::Verticle, texture_pos)));
+        glEnableVertexAttribArray(1);
     }
 
     void delete_gl_handles() {

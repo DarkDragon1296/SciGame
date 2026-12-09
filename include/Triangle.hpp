@@ -5,10 +5,9 @@
 
 namespace gmt {
 
-struct Verticle { // TODO: 2d?
+struct Verticle {
     glm::vec3 pos;
-    int x;
-    //glm::vec2 texture_pos;
+    glm::vec2 texture_pos;
 };
 
 struct Triangle { // TODO: default values

@@ -9,8 +9,8 @@
 namespace render {
 
 class Renderer {
-
-    using TrBatch = RenderableBatch<gmt::Triangle,  GL_TRIANGLES>;
+    // TODO: Add dots and segments
+    using TrBatch = RenderableBatch<gmt::Triangle, GL_TRIANGLES>;
 
     public:
     TrBatch triangles;
@@ -20,7 +20,7 @@ class Renderer {
 
     Renderer(TrBatch &&triangles_, Shader &&shader_, const Camera &camera_); 
 
-    void draw(const Camera &camera) const;
+    void draw(const Camera &camera, const unsigned int texture) const;
 
     // TODO: maybe it should to be renamed and maybe I should to put here 
     //       realization of texture update

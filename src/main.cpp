@@ -61,50 +61,38 @@ int run_app() {
     }
     #endif
 
-    // TODO: I prefer another style
-    float vertices[] = {
-        // positions          // colors           // texture coords
-         0.5f,  0.5f, 0.0f,   1.0f, 0.0f, 0.0f,   1.0f, 1.0f, // top right
-         0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f, // bottom right
-        -0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f,   0.0f, 0.0f  // bottom left
-    };
+    Triangle tr1;
+    tr1.dots[0].pos = glm::vec3(0.0f, 0.0f, 0.0f);
+    tr1.dots[1].pos = glm::vec3(1.0f, 0.0f, 0.0f);
+    tr1.dots[2].pos = glm::vec3(0.0f, 1.0f, 0.0f);
+    tr1.dots[0].texture_pos = glm::vec2(0.0f, 0.0f);
+    tr1.dots[1].texture_pos = glm::vec2(1.0f, 0.0f);
+    tr1.dots[2].texture_pos = glm::vec2(0.0f, 1.0f);
+    objs.tr_data.push_tr(tr1);
+    Triangle tr2;
+    tr2.dots[0].pos = glm::vec3(1.0f, 1.0f, 0.0f);
+    tr2.dots[1].pos = glm::vec3(1.0f, 0.0f, 0.0f);
+    tr2.dots[2].pos = glm::vec3(0.0f, 1.0f, 0.0f);
+    tr2.dots[0].texture_pos = glm::vec2(1.0f, 1.0f);
+    tr2.dots[1].texture_pos = glm::vec2(1.0f, 0.0f);
+    tr2.dots[2].texture_pos = glm::vec2(0.0f, 1.0f);
+    objs.tr_data.push_tr(tr2);
 
-    Triangle tr;
-#if 0
-    tr.depth = 0.0f;
-    tr.dots[0] = glm::vec2(0.0f, 0.0f);
-    tr.dots[1] = glm::vec2(1.0f, 0.0f);
-    tr.dots[2] = glm::vec2(0.0f, 1.0f);
-    tr.dots[0] = glm::vec2(0.0f, 0.0f);
-    tr.texture[0] = glm::vec2(0.0f, 0.0f);
-    tr.texture[1] = glm::vec2(1.0f, 0.0f);
-    tr.texture[2] = glm::vec2(0.0f, 1.0f);
-    tr.colors[0] = glm::vec3(1.0f, 0.0f, 0.0f);
-    tr.colors[1] = glm::vec3(0.0f, 1.0f, 0.0f);
-    tr.colors[2] = glm::vec3(0.0f, 0.0f, 1.0f);
-#endif
-
-    tr.dots[0].pos = glm::vec3(0.0f, 0.0f, 0.0f);
-    tr.dots[1].pos = glm::vec3(1.0f, 0.0f, 0.0f);
-    tr.dots[2].pos = glm::vec3(0.0f, 1.0f, 0.0f);
-
-    objs.tr_data.push_tr(tr);
-
-    unsigned int texture;
+    GLuint texture;
     glGenTextures(1, &texture);
     glBindTexture(GL_TEXTURE_2D, texture);
 
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
 
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 
     int width, height, nr_channels;
     stbi_set_flip_vertically_on_load(true);
     unsigned char *data = stbi_load("textures/blue.png", &width, &height, &nr_channels, 0);
     if (data) {
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
         glGenerateMipmap(GL_TEXTURE_2D);
     } else {
         std::cout << "Failed to load texture" << std::endl;
@@ -114,6 +102,7 @@ int run_app() {
 
     chunk.append_to(objs.tr_data);
 
+    //glBindTexture(GL_TEXTURE_2D, texture);
     Renderer renderer = {
         std::move(objs.tr_data.move_tr()),
         Shader{vshader_path, fshader_path},
@@ -127,7 +116,7 @@ int run_app() {
 
         renderer.clear();
         renderer.update_camera(window, player.camera);
-        renderer.draw(player.camera);
+        renderer.draw(player.camera, texture);
 
         glfwSwapBuffers(window.get());
         glfwPollEvents();

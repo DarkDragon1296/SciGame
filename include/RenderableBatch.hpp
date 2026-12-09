@@ -89,7 +89,7 @@ class RenderableBatch {
             return;
 
         glBindVertexArray(vao);
-        glDrawArrays(MODE, 0, (GLsizei)(batch.size() * 3));
+        glDrawArrays(MODE, 0, (GLsizei)(batch.size() * 3)); // TODO: it can be not only 3
     }
     
     private:
@@ -113,9 +113,9 @@ class RenderableBatch {
                      batch.data(), GL_STATIC_DRAW);
         glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(gmt::Verticle),
                               reinterpret_cast<void *>(offsetof(gmt::Verticle, pos)));
-        glEnableVertexAttribArray(0);
         glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(gmt::Verticle),
                               reinterpret_cast<void *>(offsetof(gmt::Verticle, texture_pos)));
+        glEnableVertexAttribArray(0);
         glEnableVertexAttribArray(1);
     }
 

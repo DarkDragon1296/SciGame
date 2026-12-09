@@ -22,20 +22,12 @@ void Renderer::clear() const {
 }
 
 void Renderer::draw(const Camera &camera, const GLuint texture) const {
-    //glBindTexture(GL_TEXTURE_2D, texture); // TODO: I think, texture should be at another place
     shader.use();
     apply_camera(camera);
 
-    // TODO: Huh, I don't need in intersections
-
+    glUniform1i (shader.get_uniform_location("isTextured"), true);
     glUniform1ui(shader.get_uniform_location("ourTexture"), texture);
 
-    glEnable(GL_POLYGON_OFFSET_FILL);
-    glPolygonOffset(1.0f, 8.0f);
-    glUniform1i(shader.get_uniform_location("isIntersection"), true);
-
-    glDisable(GL_POLYGON_OFFSET_FILL);
-    glUniform1i(shader.get_uniform_location("isIntersection"), false);
     triangles.draw();
 }
 

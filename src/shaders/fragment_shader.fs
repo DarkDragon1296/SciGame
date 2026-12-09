@@ -3,11 +3,15 @@ out vec4 FragColor;
 
 in vec2 TexCoord;
 
-// TODO: add ability to dont use shaders
+// TODO: add ability to dont use textures
 uniform sampler2D ourTexture;
-uniform bool isIntersection;
+uniform bool isTextured = false;
 
 void main()
 {
-    FragColor = texture(ourTexture, TexCoord);
+    if (isTextured) {
+        FragColor = texture(ourTexture, TexCoord);
+    } else {
+        FragColor = vec4(1.0, 0.0, 1.0, 1.0);
+    }
 }

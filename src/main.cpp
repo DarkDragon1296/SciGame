@@ -1,8 +1,7 @@
 #include "Renderer.hpp"
 #include "Player.hpp"
 #include "Window.hpp"
-
-#include "stb_image.hpp"
+#include "Texture.hpp"
 
 #include <iostream>
 
@@ -61,33 +60,10 @@ int run_app() {
     }
     #endif
 
-    GLuint texture;
-    glGenTextures(1, &texture);
-    glBindTexture(GL_TEXTURE_2D, texture);
-
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-
-    int width, height, nr_channels;
-    stbi_set_flip_vertically_on_load(true);
-    unsigned char *data = stbi_load("textures/planks_1.png", &width, &height,
-                                                         &nr_channels, 0);
-    if (data) {
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0,
-                     GL_RGBA, GL_UNSIGNED_BYTE, data);
-        glGenerateMipmap(GL_TEXTURE_2D);
-    } else {
-        std::cout << "Failed to load texture" << std::endl;
-    }
-
-    stbi_image_free(data);
+    Texture texture("textures/planks_1.png");
 
     chunk.append_to(objs.tr_data);
 
-    //glBindTexture(GL_TEXTURE_2D, texture);
     Renderer renderer = {
         std::move(objs.tr_data.move_tr()),
         Shader{vshader_path, fshader_path},
@@ -101,7 +77,7 @@ int run_app() {
 
         renderer.clear();
         renderer.update_camera(window, player.camera);
-        renderer.draw(player.camera, texture);
+        renderer.draw(player.camera, texture.get());
 
         glfwSwapBuffers(window.get());
         glfwPollEvents();

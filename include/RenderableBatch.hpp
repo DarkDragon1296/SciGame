@@ -14,14 +14,13 @@ namespace render {
 /// Since T will be interpreted as an array of float coordinates in 3D
 template <typename T, GLenum MODE> 
 class RenderableBatch {
-    private:
     std::vector<T> batch;
     GLuint vbo = 0, vao = 0;
 
     public:
     // Default ctor
-    RenderableBatch(const std::vector<T> &_batch) // TODO: .cpp?
-        : batch{_batch} 
+    RenderableBatch(const std::vector<T> &batch_) // TODO: .cpp?
+        : batch{batch_}
     {
         init_gl_handles();
     }

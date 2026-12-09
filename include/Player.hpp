@@ -13,7 +13,7 @@ class Player {
     render::Camera camera; // TODO: hide to private
 
     // TODO: .cpp
-    Player(glm::vec2 &&pos_) : pos{pos_}, speed{0.1f}, camera {pos_} {}
+    Player(glm::vec2 &&pos_) : pos{pos_}, speed{5.0f}, camera {pos_} {}
 
     inline void mv(glm::vec2 vec);
     inline void tp(glm::vec2 vec);
@@ -21,7 +21,8 @@ class Player {
     inline float get_speed() const;
 };
 
-void process_input(render::Window &window, Player &player);
+void process_input(render::Window &window, Player &player,
+                   const float delta_time);
 
 inline void Player::mv(glm::vec2 vec) {
     pos += vec;

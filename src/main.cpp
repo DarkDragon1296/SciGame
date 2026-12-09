@@ -3,6 +3,7 @@
 #include "Window.hpp"
 #include "Texture.hpp"
 
+#include <algorithm>
 #include <iostream>
 
 const char *vshader_path = "src/shaders/vertex_shader.vs";
@@ -73,15 +74,29 @@ int run_app() {
 
     player.camera.set_zoom(5.0f);
 
+    const double FIXED_DT = 1.0f / 60.0f;
+    double previous_time = glfwGetTime();
+    double accumulator = 0.0f;
+
     while (!glfwWindowShouldClose(window.get())) {
-        process_input(window, player);
+        double current_time = glfwGetTime();
+        double frame_time = current_time - previous_time;
+        previous_time = current_time;
+        frame_time = std::min(frame_time, static_cast<double>(0.25f));
+        accumulator += frame_time;
+
+        glfwPollEvents();
+
+        while(accumulator >= FIXED_DT) {
+            process_input(window, player, static_cast<float>(FIXED_DT));
+            accumulator -= FIXED_DT;
+        }
 
         renderer.clear();
         renderer.update_camera(window, player.camera);
         renderer.draw(player.camera, texture.get());
 
         glfwSwapBuffers(window.get());
-        glfwPollEvents();
     }
 
     return EXIT_SUCCESS;

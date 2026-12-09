@@ -2,27 +2,87 @@
 
 #include "glad.hpp"
 #include "stb_image.hpp"
-#include <iostream>
+
 #include <string>
+#include <vector>
+#include <iostream>
 
 namespace render {
 // TODO: .cpp
-class Texture { // TODO: Big V
+class Texture {
     std::string file_name;
     GLuint id = 0;
 
     public:
+    // Default ctor
     Texture(const std::string &&file_name_)
         : file_name{file_name_}
     {
         init_texture();
     };
 
+    // Copy ctor
+    Texture(const Texture &rhs)
+        : file_name{rhs.file_name}
+    {
+        init_texture();
+    }
+
+    // Move ctor
+    Texture(Texture &&rhs)
+        : file_name{rhs.file_name},
+          id{rhs.id}
+    {
+        rhs.id = 0;
+    }
+
+    // Copy assign
+    Texture &operator=(const Texture &rhs) {
+        if (this == &rhs)
+            return *this;
+
+        file_name = rhs.file_name;
+
+        if (id == 0) {
+            init_texture();
+        } else {
+            bind();
+        }
+
+        return *this;
+    }
+
+    // Move assign
+    Texture &operator=(Texture &&rhs) {
+        if (this == &rhs)
+            return *this;
+
+        file_name = std::move(rhs.file_name);
+        delete_texture();
+        id = rhs.id;
+        rhs.id = 0;
+
+        return *this;
+    }
+
+    // Dtor
+    ~Texture() {
+        delete_texture();
+    }
+
+    void bind() const {
+        glBindTexture(GL_TEXTURE_2D, id);
+    }
+
     GLuint get() const {
         return id;
     }
 
-    void set();
+    void set(const std::string &&file_name_) {
+        file_name = file_name_;
+        delete_texture();
+        init_texture();
+    }
 
     private:
     void init_texture() {
@@ -50,7 +110,9 @@ class Texture { // TODO: Big V
         stbi_image_free(data);
     }
 
-    void delete_texture();
+    void delete_texture() {
+        glDeleteTextures(1, &id);
+    }
 };
 
 } // namespace render

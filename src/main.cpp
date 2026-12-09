@@ -61,6 +61,7 @@ int run_app() {
     #endif
 
     Texture texture("textures/planks_1.png");
+    texture.set("textures/stone_1.png");
 
     chunk.append_to(objs.tr_data);
 

@@ -55,11 +55,13 @@ class RenderableBatch {
             return *this;
 
         batch = rhs.batch;
-        if (vao == 0 && vbo == 0) // Moved-from state, needs init for gl handles
-            init_gl_handles();    // Also change buffer data according the new vec
-        else // We already have allocated vao and vbo, just
-             // change buffer data to reflect current vec
+        if (vao == 0 || vbo == 0) { // Moved-from state, needs init for gl
+            init_gl_handles();      // handles. Also change buffer data
+                                    // according the new vec
+        } else { // We already have allocated vao and vbo, just
+                 // change buffer data to reflect current vec
             bind_buffer_data(); 
+        }
 
         return *this;
     }
@@ -140,9 +142,11 @@ class RenderableBatch {
                      (GLsizeiptr)(batch.size() * sizeof(T)), 
                      batch.data(), GL_STATIC_DRAW);
         glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(gmt::Verticle),
-                              reinterpret_cast<void *>(offsetof(gmt::Verticle, pos)));
+                              reinterpret_cast<void *>(offsetof(gmt::Verticle,
+                                                                pos)));
         glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(gmt::Verticle),
-                              reinterpret_cast<void *>(offsetof(gmt::Verticle, texture_pos)));
+                              reinterpret_cast<void *>(offsetof(gmt::Verticle,
+                                                                texture_pos)));
         glEnableVertexAttribArray(0);
         glEnableVertexAttribArray(1);
     }

@@ -16,14 +16,14 @@ enum class TileProperties {
     TP_CHUNK_SIZE = 8
 };
 
-struct Tile { // TODO: add rotation, animation
+struct Tile {
     TileTypes type{TileTypes::TT_NONE};
 };
 
 class Chunk {
     std::array<std::array<Tile,
                static_cast<size_t>(TileProperties::TP_CHUNK_SIZE)>,
-               static_cast<size_t>(TileProperties::TP_CHUNK_SIZE)> tiles;
+               static_cast<size_t>(TileProperties::TP_CHUNK_SIZE)> tiles; // TODO: Why? I can use 1D array
     public:
 
     Chunk();

@@ -48,6 +48,7 @@ inline void Polygon::calc_trs() {
     float sin_w_hf = w_hf * std::sin(rotr);
     float sin_h_hf = h_hf * std::sin(rotr);
 
+    // TODO: texture coordinates
     // Math for rotated rectangle
     tr[0].dots[0].pos = glm::vec3{pos[0] - cos_w_hf - sin_h_hf,
                                   pos[1] + sin_w_hf - cos_h_hf, pos[2]};

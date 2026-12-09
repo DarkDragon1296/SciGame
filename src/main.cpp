@@ -51,7 +51,7 @@ int run_app() {
     player::Player player(glm::vec2{0.0f, 0.0f});
 
     // TODO: tmp
-    #if 0
+    #if 1
     const size_t CS = static_cast<size_t>(TileProperties::TP_CHUNK_SIZE);
     for (size_t i = 0; i < CS; i++) {
         for (size_t j = 0; j < CS; j++) {
@@ -60,23 +60,6 @@ int run_app() {
         }
     }
     #endif
-
-    Triangle tr1;
-    tr1.dots[0].pos = glm::vec3(0.0f, 0.0f, 0.0f);
-    tr1.dots[1].pos = glm::vec3(1.0f, 0.0f, 0.0f);
-    tr1.dots[2].pos = glm::vec3(0.0f, 1.0f, 0.0f);
-    tr1.dots[0].texture_pos = glm::vec2(0.0f, 0.0f);
-    tr1.dots[1].texture_pos = glm::vec2(1.0f, 0.0f);
-    tr1.dots[2].texture_pos = glm::vec2(0.0f, 1.0f);
-    objs.tr_data.push_tr(tr1);
-    Triangle tr2;
-    tr2.dots[0].pos = glm::vec3(1.0f, 1.0f, 0.0f);
-    tr2.dots[1].pos = glm::vec3(1.0f, 0.0f, 0.0f);
-    tr2.dots[2].pos = glm::vec3(0.0f, 1.0f, 0.0f);
-    tr2.dots[0].texture_pos = glm::vec2(1.0f, 1.0f);
-    tr2.dots[1].texture_pos = glm::vec2(1.0f, 0.0f);
-    tr2.dots[2].texture_pos = glm::vec2(0.0f, 1.0f);
-    objs.tr_data.push_tr(tr2);
 
     GLuint texture;
     glGenTextures(1, &texture);
@@ -90,9 +73,11 @@ int run_app() {
 
     int width, height, nr_channels;
     stbi_set_flip_vertically_on_load(true);
-    unsigned char *data = stbi_load("textures/blue.png", &width, &height, &nr_channels, 0);
+    unsigned char *data = stbi_load("textures/blue.png", &width, &height,
+                                                         &nr_channels, 0);
     if (data) {
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0,
+                     GL_RGBA, GL_UNSIGNED_BYTE, data);
         glGenerateMipmap(GL_TEXTURE_2D);
     } else {
         std::cout << "Failed to load texture" << std::endl;

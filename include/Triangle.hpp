@@ -10,7 +10,7 @@ struct Verticle {
     glm::vec2 texture_pos;
 };
 
-struct Triangle { // TODO: default values
+struct Triangle {
     Verticle dots[3];
 };
 

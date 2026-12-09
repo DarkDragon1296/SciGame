@@ -5,7 +5,7 @@
 
 namespace gmt {
 
-struct Verticle {
+struct Verticle { // TODO: rename
     glm::vec3 pos;
     glm::vec2 texture_pos;
 };

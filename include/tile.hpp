@@ -5,10 +5,11 @@
 
 namespace gmt {
 
+// TODO: Maybe it should be moved to Texture.hpp
 enum class TileTypes {
     TT_NONE,
-    TT_GREEN,
-    TT_RED
+    TT_PLANKS,
+    TT_STONE
 };
 
 enum class TileProperties {

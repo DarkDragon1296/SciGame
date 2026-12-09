@@ -6,6 +6,7 @@
 #include <glm/fwd.hpp>
 #include <glm/detail/type_vec3.hpp>
 #include <vector>
+#include <iostream>
 
 namespace render {
 
@@ -19,7 +20,7 @@ class RenderableBatch {
 
     public:
     // Default ctor
-    RenderableBatch(const std::vector<T> &_batch) 
+    RenderableBatch(const std::vector<T> &_batch) // TODO: .cpp?
         : batch{_batch} 
     {
         init_gl_handles();
@@ -89,7 +90,35 @@ class RenderableBatch {
             return;
 
         glBindVertexArray(vao);
-        glDrawArrays(MODE, 0, (GLsizei)(batch.size() * 3)); // TODO: it can be not only 3
+        GLsizei vertices_amount = static_cast<GLsizei>(batch.size());
+
+        switch (MODE)
+        {
+        case GL_POINTS:
+            break;
+        case GL_LINES:
+            vertices_amount *= 2;
+            break;
+        case GL_LINE_STRIP:
+            vertices_amount *= 2;
+            break;
+        case GL_LINE_LOOP:
+            vertices_amount *= 2;
+            break;
+        case GL_TRIANGLES:
+            vertices_amount *= 3;
+            break;
+        case GL_TRIANGLE_STRIP:
+            vertices_amount *= 3;
+            break;
+        case GL_TRIANGLE_FAN:
+            vertices_amount *= 3;
+            break;
+        default:
+            std::cout << "Unknown render type" << std::endl;
+        }
+
+        glDrawArrays(MODE, 0, vertices_amount);
     }
     
     private:

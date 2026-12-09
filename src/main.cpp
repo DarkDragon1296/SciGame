@@ -56,7 +56,7 @@ int run_app() {
     for (size_t i = 0; i < CS; i++) {
         for (size_t j = 0; j < CS; j++) {
             if (i * i + j * j < CS * CS)
-                chunk.set(i, j, TileTypes::TT_GREEN);
+                chunk.set(i, j, TileTypes::TT_PLANKS);
         }
     }
     #endif
@@ -73,7 +73,7 @@ int run_app() {
 
     int width, height, nr_channels;
     stbi_set_flip_vertically_on_load(true);
-    unsigned char *data = stbi_load("textures/blue.png", &width, &height,
+    unsigned char *data = stbi_load("textures/planks_1.png", &width, &height,
                                                          &nr_channels, 0);
     if (data) {
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0,

@@ -1,8 +1,9 @@
 #include "Renderer.hpp"
 #include "Player.hpp"
 #include "Window.hpp"
-#include "Texture.hpp"
+#include "TextureArray.hpp"
 #include "Timer.hpp"
+#include "texture_settings.hpp"
 
 #include "stb_image.hpp"
 
@@ -67,9 +68,6 @@ int run_app() {
     }
     #endif
 
-    //Texture texture_1("textures/planks_1.png");
-    //Texture texture_2("textures/stone_1.png");
-
     chunk.append_to(objs.tr_data);
 
     Renderer renderer = {
@@ -89,31 +87,12 @@ int run_app() {
     std::cout << "Max layers = "         << max_layers <<
                  ", max texture size = " << max_size << std::endl;
 
-// TODO: I should use GL_RGBA8
-// TODO: TEXTURE ARRAY:
+    TextureArray tex_arr(static_cast<int>(TextureParameters::SPRITE_RESOLUTION),
+                         static_cast<int>(TextureParameters::SPRITE_RESOLUTION),
+                         static_cast<int>(TextureTypes::AMOUNT));
 
-    int width, height, nr_channels;
-    unsigned char *data_1 = stbi_load("textures/planks_1.png", &width, &height, &nr_channels, 0);
-    unsigned char *data_2 = stbi_load("textures/stone_1.png", &width, &height, &nr_channels, 0);
-
-    GLuint texture;
-    glGenTextures(1, &texture);
-    glBindTexture(GL_TEXTURE_2D_ARRAY, texture);
-    glTexImage3D(GL_TEXTURE_2D_ARRAY, 0, GL_RGBA, width, height, 2, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
-
-    glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-    glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-    glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_S, GL_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_T, GL_REPEAT);
-
-    glBindTexture(GL_TEXTURE_2D_ARRAY, 0); // unbind
-
-    glBindTexture(GL_TEXTURE_2D_ARRAY, texture);
-    glTexSubImage3D(GL_TEXTURE_2D_ARRAY, 0, 0, 0, static_cast<GLint>(TileTypes::TT_PLANKS), width, height, 1, GL_RGBA, GL_UNSIGNED_BYTE, data_1);
-    glTexSubImage3D(GL_TEXTURE_2D_ARRAY, 0, 0, 0, static_cast<GLint>(TileTypes::TT_STONE), width, height, 1, GL_RGBA, GL_UNSIGNED_BYTE, data_2);
-
-    stbi_image_free(data_1);
-    stbi_image_free(data_2);
+    tex_arr.add_layer(TextureTypes::PLANKS, "textures/planks_1.png");
+    tex_arr.add_layer(TextureTypes::STONE , "textures/stone_1.png");
 
     while (!glfwWindowShouldClose(window.get())) {
         timer.update_accumulator();
@@ -125,7 +104,7 @@ int run_app() {
 
         renderer.clear();
         renderer.update_camera(window, player.camera);
-        renderer.draw(player.camera, texture);
+        renderer.draw(player.camera, tex_arr.get_id());
 
         glfwSwapBuffers(window.get());
         glfwPollEvents();

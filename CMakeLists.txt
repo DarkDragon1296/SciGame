@@ -72,8 +72,8 @@ target_sources(
   ${PROJECT_NAME}
 
   PRIVATE
-    src/glad.cpp   src/main.cpp     src/Player.cpp  src/Renderer.cpp
-    src/Shader.cpp src/stb_impl.cpp src/Texture.cpp src/tile.cpp
+    src/glad.cpp   src/main.cpp     src/Player.cpp       src/Renderer.cpp
+    src/Shader.cpp src/stb_impl.cpp src/TextureArray.cpp src/tile.cpp
     src/Timer.cpp  src/Window.cpp
 )
 

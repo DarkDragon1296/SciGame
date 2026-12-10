@@ -25,8 +25,12 @@ void Renderer::draw(const Camera &camera, const GLuint texture) const {
     shader.use();
     apply_camera(camera);
 
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D_ARRAY, texture);
+
     glUniform1i (shader.get_uniform_location("isTextured"), true);
-    glUniform1ui(shader.get_uniform_location("ourTexture"), texture);
+    glUniform1i (shader.get_uniform_location("uTiles"), 0);
+    //glUniform1ui(shader.get_uniform_location("ourTexture"), texture);
 
     triangles.draw();
 }

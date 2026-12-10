@@ -147,8 +147,12 @@ class RenderableBatch {
         glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(gmt::Verticle),
                               reinterpret_cast<void *>(offsetof(gmt::Verticle,
                                                                 texture_pos)));
+        glVertexAttribPointer(2, 1, GL_FLOAT, GL_FALSE, sizeof(gmt::Verticle),
+                              reinterpret_cast<void *>(offsetof(gmt::Verticle,
+                                                                layer)));
         glEnableVertexAttribArray(0);
         glEnableVertexAttribArray(1);
+        glEnableVertexAttribArray(2);
     }
 
     void delete_gl_handles() {

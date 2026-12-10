@@ -20,7 +20,7 @@ class Renderer {
 
     Renderer(TrBatch &&triangles_, Shader &&shader_, const Camera &camera_); 
 
-    void draw(const Camera &camera, const unsigned int texture) const;
+    void draw(const Camera &camera, const GLuint texture) const;
 
     // TODO: maybe it should to be renamed and maybe I should to put here 
     //       realization of texture update

@@ -7,9 +7,9 @@ namespace gmt {
 
 // TODO: Maybe it should be moved to Texture.hpp
 enum class TileTypes {
-    TT_NONE,
-    TT_PLANKS,
-    TT_STONE
+    TT_NONE = -1,
+    TT_PLANKS = 0,
+    TT_STONE = 1
 };
 
 enum class TileProperties {

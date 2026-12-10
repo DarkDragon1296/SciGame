@@ -69,14 +69,14 @@ void Renderer::update_camera(Window &window, const Camera &camera) {
     int width, height;
     glfwGetWindowSize(window.get(), &width, &height);
     const float aspect = static_cast<float>(height) / static_cast<float>(width);
+    const float zoom = camera.get_zoom();
 
     if (!addmath::is_zero(aspect - saved_window_aspect) ||
-        !addmath::is_zero(camera.get_zoom() - saved_window_zoom))
+        !addmath::is_zero(zoom - saved_window_zoom))
     {
         saved_window_aspect = aspect;
-        saved_window_zoom = camera.get_zoom(); // TODO: I use get_zoom twice, is it ok?
+        saved_window_zoom = zoom;
 
-        const float zoom = camera.get_zoom();
         const float zoom_aspect = zoom * aspect;
         float resolution; // TODO: it should be equals w / h  (not h / w)
 

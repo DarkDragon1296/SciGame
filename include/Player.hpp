@@ -10,9 +10,8 @@ class Player {
     float speed;
 
     public:
-    render::Camera camera; // TODO: hide to private
+    render::Camera camera;
 
-    // TODO: .cpp
     Player(glm::vec2 &&pos_) : pos{pos_}, speed{5.0f}, camera {pos_} {}
 
     inline void mv(glm::vec2 vec);

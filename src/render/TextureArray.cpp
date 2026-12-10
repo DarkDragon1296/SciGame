@@ -1,10 +1,11 @@
-#include "TextureArray.hpp"
+#include "render/TextureArray.hpp"
 
 #include "stb_image.hpp"
 
 #include <vector>
 #include <iostream>
 
+// TODO: flip textures
 namespace render
 {
     // Default ctor

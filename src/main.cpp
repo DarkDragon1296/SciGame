@@ -1,9 +1,9 @@
-#include "Renderer.hpp"
+#include "render/Renderer.hpp"
+#include "render/TextureArray.hpp"
+#include "render/texture_settings.hpp"
 #include "Player.hpp"
 #include "Window.hpp"
-#include "TextureArray.hpp"
 #include "Timer.hpp"
-#include "texture_settings.hpp"
 
 #include "stb_image.hpp"
 
@@ -60,9 +60,9 @@ int run_app() {
     for (size_t i = 0; i < CS; i++) {
         for (size_t j = 0; j < CS; j++) {
             if (i * i + j * j < CS * CS) {
-                chunk.set(i, j, TileTypes::TT_STONE);
-            } else {
                 chunk.set(i, j, TileTypes::TT_PLANKS);
+            } else {
+                chunk.set(i, j, TileTypes::TT_STONE);
             }
         }
     }

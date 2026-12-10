@@ -1,5 +1,5 @@
-#include "Renderer.hpp"
-#include "additional_math.hpp"
+#include "render/Renderer.hpp"
+#include "geometry/additional_math.hpp"
 #include <glm/gtc/type_ptr.hpp>
 
 namespace render {

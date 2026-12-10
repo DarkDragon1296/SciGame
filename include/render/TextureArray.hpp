@@ -31,7 +31,6 @@ class TextureArray {
     inline int get_layers_amount() const;
 
     void add_layer(TextureTypes type, std::string file_name);
-    void remove_layer(TextureTypes type);
 
     private:
     void init_texture_array(); // TODO: init_textures

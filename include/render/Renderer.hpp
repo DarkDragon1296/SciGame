@@ -4,7 +4,7 @@
 #include "Camera.hpp"
 #include "Shader.hpp"
 #include "Window.hpp"
-#include "geometry.hpp"
+#include "geometry/geometry.hpp"
 
 namespace render {
 

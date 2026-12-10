@@ -72,9 +72,12 @@ target_sources(
   ${PROJECT_NAME}
 
   PRIVATE
-    src/glad.cpp   src/main.cpp     src/Player.cpp       src/Renderer.cpp
-    src/Shader.cpp src/stb_impl.cpp src/TextureArray.cpp src/tile.cpp
-    src/Timer.cpp  src/Window.cpp
+    src/geometry/tile.cpp
+
+    src/render/Renderer.cpp src/render/Shader.cpp src/render/TextureArray.cpp
+
+    src/glad.cpp            src/main.cpp          src/Player.cpp
+    src/stb_impl.cpp        src/Timer.cpp         src/Window.cpp
 )
 
 target_link_libraries(

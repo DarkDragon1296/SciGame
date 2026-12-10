@@ -2,7 +2,7 @@
 
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
-namespace render {
+namespace render { // TODO: change namespace
 
 class Camera {
     float zoom{1.0f};

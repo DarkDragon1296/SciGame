@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Triangle.hpp"
+#include "geometry/Triangle.hpp"
 #include "glad.hpp"
 
 #include <glm/fwd.hpp>

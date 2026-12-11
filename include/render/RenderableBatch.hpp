@@ -86,7 +86,7 @@ class RenderableBatch {
         delete_gl_handles();
     }
 
-    void draw() const {
+    void draw(GLsizei tr_amount) const {
         if (vao == 0 || vbo == 0)
             return;
 
@@ -119,7 +119,7 @@ class RenderableBatch {
             std::cout << "Unknown render type" << std::endl;
         }
 
-        glDrawArrays(MODE, 0, vertices_amount);
+        glDrawArrays(MODE, 0, vertices_amount * tr_amount);
     }
     
     private:

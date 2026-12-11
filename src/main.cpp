@@ -56,7 +56,7 @@ int run_app() {
 
     // TODO: tmp
     #if 1
-    const size_t CS = static_cast<size_t>(TileProperties::TP_CHUNK_SIZE);
+    const size_t CS = static_cast<size_t>(TileProperties::CHUNK_SIZE);
     for (size_t i = 0; i < CS; i++) {
         for (size_t j = 0; j < CS; j++) {
             if (i * i + j * j < CS * CS) {
@@ -68,10 +68,10 @@ int run_app() {
     }
     #endif
 
-    chunk.append_to(objs.tr_data);
+    chunk.append_to(objs.tiles);
 
     Renderer renderer = {
-        std::move(objs.tr_data.move_tr()),
+        objs.tiles,
         Shader{vshader_path, fshader_path},
         player.camera
     };

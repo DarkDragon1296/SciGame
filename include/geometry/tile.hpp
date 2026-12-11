@@ -7,37 +7,38 @@
 namespace gmt {
 
 enum class TileProperties {
-    TP_TILE_SIZE = 1,
-    TP_CHUNK_SIZE = 8
+    TILE_SIZE = 1,
+    CHUNK_SIZE = 8
 };
 
-struct Tile {
+struct TileInfo {
     render::TileTypes type{render::TileTypes::NONE};
 };
 
 struct TileData {
-    std::array<TrData, 2> data;
+    std::array<Triangle, 2> tr;
 };
 
+// TODO: add chunk_coords
 class Chunk {
-    std::array<std::array<Tile,
-               static_cast<size_t>(TileProperties::TP_CHUNK_SIZE)>,
-               static_cast<size_t>(TileProperties::TP_CHUNK_SIZE)> tiles; // TODO: Why? I can use 1D array
+    std::array<TileInfo,
+               static_cast<size_t>(TileProperties::CHUNK_SIZE) *
+               static_cast<size_t>(TileProperties::CHUNK_SIZE)> info{};
+
+    std::array<TileData,
+               static_cast<size_t>(TileProperties::CHUNK_SIZE) *
+               static_cast<size_t>(TileProperties::CHUNK_SIZE)> data{};
+
     public:
 
     Chunk();
 
-    inline void set(size_t x, size_t y, render::TileTypes type);
-    inline render::TileTypes get(size_t x, size_t y);
-    void append_to(TrData &tr_data);
+    void set(size_t x, size_t y, render::TileTypes type);
+    render::TileTypes get_type(size_t x, size_t y) const;
+    void append_to(std::vector<TileData> &tile_data_dest) const;
+
+    private:
+    void calc_tile(size_t x, size_t y);
 };
-
-inline void Chunk::set(size_t x, size_t y, render::TileTypes type) { // TODO: check if x and y > CHUNK_SIZE
-    tiles[x][y].type = type;
-}
-
-inline render::TileTypes Chunk::get(size_t x, size_t y) {
-    return tiles[x][y].type;
-}
 
 } // namespace gmt

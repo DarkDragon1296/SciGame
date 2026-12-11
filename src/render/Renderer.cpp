@@ -4,8 +4,8 @@
 
 namespace render {
 
-Renderer::Renderer(TrBatch &&triangles_, Shader &&shader_, const Camera &camera_) 
-    : triangles{std::move(triangles_)},
+Renderer::Renderer(TileBatch &&tiles_, Shader &&shader_, const Camera &camera_) 
+    : tiles{std::move(tiles_)},
       shader{std::move(shader_)},
       saved_window_aspect{static_cast<float>(WINDOW_INIT_HEIGHT) /
                           static_cast<float>(WINDOW_INIT_WIDTH)},
@@ -31,7 +31,8 @@ void Renderer::draw(const Camera &camera, const GLuint texture) const {
     glUniform1i (shader.get_uniform_location("isTextured"), true);
     glUniform1i (shader.get_uniform_location("uTiles"), 0);
 
-    triangles.draw();
+    // TODO: add enum class for all types of geometry
+    tiles.draw(2); // 2 triangles per tile
 }
 
 void Renderer::configure_gl_state() const {

@@ -10,15 +10,17 @@ namespace render {
 
 class Renderer {
     // TODO: Add dots and segments
-    using TrBatch = RenderableBatch<gmt::Triangle, GL_TRIANGLES>;
+//    using TrBatch = RenderableBatch<gmt::Triangle, GL_TRIANGLES>; // TODO: del
+    using TileBatch = RenderableBatch<gmt::TileData, GL_TRIANGLES>;
 
     public:
-    TrBatch triangles;
+//    TrBatch triangles; // TODO: del
+    TileBatch tiles;
     Shader shader;
     float saved_window_aspect; // TODO: hide it
     float saved_window_zoom;
 
-    Renderer(TrBatch &&triangles_, Shader &&shader_, const Camera &camera_); 
+    Renderer(TileBatch &&tiles_, Shader &&shader_, const Camera &camera_); 
 
     void draw(const Camera &camera, const GLuint texture) const;
 

@@ -1,16 +1,10 @@
 #pragma once
 
 #include "Triangle.hpp"
+#include "render/texture_settings.hpp"
 #include <array>
 
 namespace gmt {
-
-// TODO: Maybe it should be moved to Texture.hpp
-enum class TileTypes {
-    TT_NONE = -1,
-    TT_PLANKS = 0,
-    TT_STONE = 1
-};
 
 enum class TileProperties {
     TP_TILE_SIZE = 1,
@@ -18,7 +12,11 @@ enum class TileProperties {
 };
 
 struct Tile {
-    TileTypes type{TileTypes::TT_NONE};
+    render::TileTypes type{render::TileTypes::NONE};
+};
+
+struct TileData {
+    std::array<TrData, 2> data;
 };
 
 class Chunk {
@@ -29,16 +27,16 @@ class Chunk {
 
     Chunk();
 
-    inline void set(size_t x, size_t y, TileTypes type);
-    inline TileTypes get(size_t x, size_t y);
+    inline void set(size_t x, size_t y, render::TileTypes type);
+    inline render::TileTypes get(size_t x, size_t y);
     void append_to(TrData &tr_data);
 };
 
-inline void Chunk::set(size_t x, size_t y, TileTypes type) { // TODO: check if x and y > CHUNK_SIZE
+inline void Chunk::set(size_t x, size_t y, render::TileTypes type) { // TODO: check if x and y > CHUNK_SIZE
     tiles[x][y].type = type;
 }
 
-inline TileTypes Chunk::get(size_t x, size_t y) {
+inline render::TileTypes Chunk::get(size_t x, size_t y) {
     return tiles[x][y].type;
 }
 

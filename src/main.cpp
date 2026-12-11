@@ -60,9 +60,9 @@ int run_app() {
     for (size_t i = 0; i < CS; i++) {
         for (size_t j = 0; j < CS; j++) {
             if (i * i + j * j < CS * CS) {
-                chunk.set(i, j, TileTypes::TT_PLANKS);
+                chunk.set(i, j, TileTypes::PLANKS);
             } else {
-                chunk.set(i, j, TileTypes::TT_STONE);
+                chunk.set(i, j, TileTypes::STONE);
             }
         }
     }
@@ -89,10 +89,10 @@ int run_app() {
 
     TextureArray tex_arr(static_cast<int>(TextureParameters::SPRITE_RESOLUTION),
                          static_cast<int>(TextureParameters::SPRITE_RESOLUTION),
-                         static_cast<int>(TextureTypes::AMOUNT));
+                         static_cast<int>(TileTypes::AMOUNT));
 
-    tex_arr.add_layer(TextureTypes::PLANKS, "textures/planks_1.png");
-    tex_arr.add_layer(TextureTypes::STONE , "textures/stone_1.png");
+    tex_arr.add_layer(TileTypes::PLANKS, "textures/planks_1.png");
+    tex_arr.add_layer(TileTypes::STONE , "textures/stone_1.png");
 
     while (!glfwWindowShouldClose(window.get())) {
         timer.update_accumulator();

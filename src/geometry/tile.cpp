@@ -2,7 +2,7 @@
 
 namespace gmt {
 
-Chunk::Chunk() : tiles{} {}
+Chunk::Chunk() : tiles{}{} // TODO: Huh? Why does it here?
 
 void Chunk::append_to(TrData &tr_data) {
     const float TS = static_cast<float>(TileProperties::TP_TILE_SIZE);
@@ -11,7 +11,7 @@ void Chunk::append_to(TrData &tr_data) {
 
     for (size_t i = 0; i < CS; i++) {
         for (size_t j = 0; j < CS; j++) {
-            if (tiles[i][j].type != TileTypes::TT_NONE) {
+            if (tiles[i][j].type != render::TileTypes::NONE) {
                 float i_f = static_cast<float>(i);
                 float j_f = static_cast<float>(j);
 

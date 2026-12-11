@@ -30,7 +30,6 @@ void Renderer::draw(const Camera &camera, const GLuint texture) const {
 
     glUniform1i (shader.get_uniform_location("isTextured"), true);
     glUniform1i (shader.get_uniform_location("uTiles"), 0);
-    //glUniform1ui(shader.get_uniform_location("ourTexture"), texture);
 
     triangles.draw();
 }
@@ -75,8 +74,8 @@ void Renderer::update_camera(Window &window, const Camera &camera) {
     const float aspect = static_cast<float>(height) / static_cast<float>(width);
     const float zoom = camera.get_zoom();
 
-    if (!addmath::is_zero(aspect - saved_window_aspect) ||
-        !addmath::is_zero(zoom - saved_window_zoom))
+    if (!gmt::is_zero(aspect - saved_window_aspect) ||
+        !gmt::is_zero(zoom - saved_window_zoom))
     {
         saved_window_aspect = aspect;
         saved_window_zoom = zoom;

@@ -3,7 +3,7 @@
 #include <glm/glm.hpp>
 #include <type_traits>
 
-namespace addmath {
+namespace gmt {
 
 template <typename T>
 bool is_zero(T value) {
@@ -18,4 +18,4 @@ bool is_zero(T value) {
     return fabs(value) < epsilon;
 }
 
-} // namespace addmath
+} // namespace gmt

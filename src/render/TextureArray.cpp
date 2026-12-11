@@ -77,7 +77,7 @@ namespace render
     void TextureArray::init_texture_array() {
         glGenTextures(1, &id);
         glBindTexture(GL_TEXTURE_2D_ARRAY, id);
-        glTexImage3D(GL_TEXTURE_2D_ARRAY, 0, GL_RGBA,
+        glTexImage3D(GL_TEXTURE_2D_ARRAY, 0, GL_RGBA8,
                      width, height, layers_amount,
                      0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
 
@@ -89,9 +89,9 @@ namespace render
         glBindTexture(GL_TEXTURE_2D_ARRAY, 0);
     }
 
-// TODO: I should use GL_RGBA8
 // TODO: I forgot to save layer
-    void TextureArray::add_layer(TextureTypes type, std::string file_name) {
+// TODO: Maybe I will use different types of texture, so I should to use type like int
+    void TextureArray::add_layer(TileTypes type, std::string file_name) {
         int w, h, nr_channels;
         unsigned char *data = stbi_load(file_name.data(),
                                         &w, &h, &nr_channels, 0);

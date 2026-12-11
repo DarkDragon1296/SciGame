@@ -10,7 +10,7 @@
 namespace render {
 
 class TextureArray {
-    std::vector<std::pair<TextureTypes, std::string>> textures = {};
+    std::vector<std::pair<TileTypes, std::string>> textures = {};
     int width, height;
     int layers_amount;
     GLuint id = 0;
@@ -30,12 +30,12 @@ class TextureArray {
     inline void get_size(int &w, int &h) const;
     inline int get_layers_amount() const;
 
-    void add_layer(TextureTypes type, std::string file_name);
+    void add_layer(TileTypes type, std::string file_name);
 
     private:
-    void init_texture_array(); // TODO: init_textures
+    void init_texture_array();
     void delete_texture();
-    bool is_layer_exist(TextureTypes type);
+    bool is_layer_exist(TileTypes type);
 };
 
 inline GLuint TextureArray::get_id() const {

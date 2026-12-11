@@ -7,7 +7,7 @@ enum class TextureParameters {
     SPRITE_RESOLUTION = 16
 };
 
-enum class TextureTypes {
+enum class TileTypes {
     NONE = -1,
     PLANKS,
     STONE,

@@ -60,9 +60,11 @@ int run_app() {
     for (size_t i = 0; i < CS; i++) {
         for (size_t j = 0; j < CS; j++) {
             if (i * i + j * j < CS * CS) {
-                chunk.set(i, j, TileTypes::PLANKS);
-            } else {
-                chunk.set(i, j, TileTypes::STONE);
+                if (i < j) {
+                    chunk.set_tile(i, j, TileTypes::PLANKS);
+                } else {
+                    chunk.set_tile(i, j, TileTypes::STONE);
+                }
             }
         }
     }

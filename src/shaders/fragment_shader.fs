@@ -1,5 +1,4 @@
 #version 330 core
-//in vec2 TexCoord;
 in vec2 vUV;
 flat in int vLayer;
 

@@ -3,6 +3,7 @@
 #include "Triangle.hpp"
 #include "render/texture_settings.hpp"
 #include <array>
+#include <vector>
 
 namespace gmt {
 
@@ -21,19 +22,18 @@ struct TileData {
 
 // TODO: add chunk_coords
 class Chunk {
-    std::array<TileInfo,
-               static_cast<size_t>(TileProperties::CHUNK_SIZE) *
-               static_cast<size_t>(TileProperties::CHUNK_SIZE)> info{};
+    int chunk_pos_x{}, chunk_pos_y{};
+    std::vector<TileInfo> info{static_cast<size_t>(TileProperties::CHUNK_SIZE) *
+                               static_cast<size_t>(TileProperties::CHUNK_SIZE)};
 
-    std::array<TileData,
-               static_cast<size_t>(TileProperties::CHUNK_SIZE) *
-               static_cast<size_t>(TileProperties::CHUNK_SIZE)> data{};
-
+    std::vector<TileData> data{static_cast<size_t>(TileProperties::CHUNK_SIZE) *
+                               static_cast<size_t>(TileProperties::CHUNK_SIZE)};
     public:
 
     Chunk();
 
-    void set(size_t x, size_t y, render::TileTypes type);
+    void set_chunk_pos(int x, int y);
+    void set_tile(size_t x, size_t y, render::TileTypes type);
     render::TileTypes get_type(size_t x, size_t y) const;
     void append_to(std::vector<TileData> &tile_data_dest) const;
 

@@ -10,11 +10,9 @@ namespace render {
 
 class Renderer {
     // TODO: Add dots and segments
-//    using TrBatch = RenderableBatch<gmt::Triangle, GL_TRIANGLES>; // TODO: del
     using TileBatch = RenderableBatch<gmt::TileData, GL_TRIANGLES>;
 
     public:
-//    TrBatch triangles; // TODO: del
     TileBatch tiles;
     Shader shader;
     float saved_window_aspect; // TODO: hide it

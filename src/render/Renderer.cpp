@@ -4,8 +4,10 @@
 
 namespace render {
 
-Renderer::Renderer(TileBatch &&tiles_, Shader &&shader_, const Camera &camera_) 
+Renderer::Renderer(TileBatch &&tiles_, EntityBatch &&entities_,
+                   Shader &&shader_, const Camera &camera_) 
     : tiles{std::move(tiles_)},
+      entities{std::move(entities_)},
       shader{std::move(shader_)},
       saved_window_aspect{static_cast<float>(WINDOW_INIT_HEIGHT) /
                           static_cast<float>(WINDOW_INIT_WIDTH)},
@@ -21,18 +23,24 @@ void Renderer::clear() const {
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
 
-void Renderer::draw(const Camera &camera, const GLuint texture) const {
+void Renderer::draw(const Camera &camera, const GLuint tile_texture,
+                    const GLuint entity_texture) const {
     shader.use();
     apply_camera(camera);
 
     glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D_ARRAY, texture);
+    glBindTexture(GL_TEXTURE_2D_ARRAY, tile_texture);
 
     glUniform1i (shader.get_uniform_location("isTextured"), true);
     glUniform1i (shader.get_uniform_location("uTiles"), 0);
 
     // TODO: add enum class for all types of geometry
     tiles.draw(2); // 2 triangles per tile
+    glBindTexture(GL_TEXTURE_2D_ARRAY, entity_texture);
+    glUniform1i (shader.get_uniform_location("isTextured"), true);
+    glUniform1i (shader.get_uniform_location("uTiles"), 0);
+    entities.draw(2);
+
 }
 
 void Renderer::configure_gl_state() const {

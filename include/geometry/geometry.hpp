@@ -2,11 +2,12 @@
 
 #include "Polygon.hpp"
 #include "tile.hpp"
+#include "entity_geometry.hpp"
 
 namespace gmt { 
 
-struct ObjsData { // TODO: I think that it should have different types of data
-    TrData tr_data; // TODO: del
+struct ObjsData {
+    std::vector<EntityData> entities;
     std::vector<TileData> tiles;
 };
 

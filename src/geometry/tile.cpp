@@ -58,7 +58,6 @@ void Chunk::calc_tile(size_t x, size_t y) {
     data[index].tr[1].dots[1].texture_pos = glm::vec2(1.0f, 0.0f);
     data[index].tr[1].dots[2].texture_pos = glm::vec2(0.0f, 1.0f);
 
-
     float cx_f = static_cast<float>(chunk_pos_x);
     float cy_f = static_cast<float>(chunk_pos_y);
     float x_f = static_cast<float>(x);

@@ -33,7 +33,6 @@ int main() {
 }
 
 int run_app() {
-    Chunk chunk; // TODO: tmp
     ObjsData objs{};
 
     std::optional<Window> opt = Window::create(WINDOW_INIT_WIDTH,
@@ -56,6 +55,8 @@ int run_app() {
 
     // TODO: tmp
     #if 1
+    Chunk chunk; // TODO: tmp
+    chunk.set_chunk_pos(0, 0);
     const size_t CS = static_cast<size_t>(TileProperties::CHUNK_SIZE);
     for (size_t i = 0; i < CS; i++) {
         for (size_t j = 0; j < CS; j++) {
@@ -68,12 +69,17 @@ int run_app() {
             }
         }
     }
-    #endif
 
     chunk.append_to(objs.tiles);
+    #endif
+
+    Entity entity(glm::vec2(0.0f, 0.0f), EntityTypes::PLAYER);
+    entity.set_size(1.0f, 1.0f);
+    entity.append_to(objs.entities);
 
     Renderer renderer = {
         objs.tiles,
+        objs.entities,
         Shader{vshader_path, fshader_path},
         player.camera
     };
@@ -89,12 +95,22 @@ int run_app() {
     std::cout << "Max layers = "         << max_layers <<
                  ", max texture size = " << max_size << std::endl;
 
-    TextureArray tex_arr(static_cast<int>(TextureParameters::SPRITE_RESOLUTION),
-                         static_cast<int>(TextureParameters::SPRITE_RESOLUTION),
-                         static_cast<int>(TileTypes::AMOUNT));
+    TextureArray tile_tex_arr(static_cast<int>(TextureParameters::SPRITE_RESOLUTION),
+                              static_cast<int>(TextureParameters::SPRITE_RESOLUTION),
+                              static_cast<int>(TileTypes::AMOUNT));
 
-    tex_arr.add_layer(TileTypes::PLANKS, "textures/planks_1.png");
-    tex_arr.add_layer(TileTypes::STONE , "textures/stone_1.png");
+    tile_tex_arr.add_layer(static_cast<int>(TileTypes::PLANKS),
+                           "textures/planks_1.png");
+    tile_tex_arr.add_layer(static_cast<int>(TileTypes::STONE),
+                           "textures/stone_1.png");
+
+    TextureArray entity_tex_arr(static_cast<int>(TextureParameters::SPRITE_RESOLUTION),
+                                static_cast<int>(TextureParameters::SPRITE_RESOLUTION),
+                                static_cast<int>(TileTypes::AMOUNT));
+
+    entity_tex_arr.add_layer(static_cast<int>(EntityTypes::PLAYER),
+                             "textures/person_1.png");
+
 
     while (!glfwWindowShouldClose(window.get())) {
         timer.update_accumulator();
@@ -106,7 +122,7 @@ int run_app() {
 
         renderer.clear();
         renderer.update_camera(window, player.camera);
-        renderer.draw(player.camera, tex_arr.get_id());
+        renderer.draw(player.camera, tile_tex_arr.get_id(), entity_tex_arr.get_id());
 
         glfwSwapBuffers(window.get());
         glfwPollEvents();

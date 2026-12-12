@@ -14,4 +14,10 @@ enum class TileTypes {
     AMOUNT // Must be the last element
 };
 
+enum class EntityTypes {
+    NONE = -1,
+    PLAYER,
+    AMOUNT // Must be the last element
+};
+
 } // namespace render

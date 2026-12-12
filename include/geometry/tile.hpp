@@ -20,7 +20,6 @@ struct TileData {
     std::array<Triangle, 2> tr;
 };
 
-// TODO: add chunk_coords
 class Chunk {
     int chunk_pos_x{}, chunk_pos_y{};
     std::vector<TileInfo> info{static_cast<size_t>(TileProperties::CHUNK_SIZE) *
@@ -40,5 +39,7 @@ class Chunk {
     private:
     void calc_tile(size_t x, size_t y);
 };
+
+// TODO: I can add chunk map with global coordinates
 
 } // namespace gmt

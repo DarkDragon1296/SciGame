@@ -5,7 +5,6 @@
 #include <vector>
 #include <iostream>
 
-// TODO: flip textures
 namespace render
 {
     // Default ctor
@@ -91,8 +90,10 @@ namespace render
 
 // TODO: I forgot to save layer
 // TODO: Maybe I will use different types of texture, so I should to use type like int
-    void TextureArray::add_layer(TileTypes type, std::string file_name) {
+    void TextureArray::add_layer(int type, std::string file_name) {
         int w, h, nr_channels;
+
+        stbi_set_flip_vertically_on_load(true);
         unsigned char *data = stbi_load(file_name.data(),
                                         &w, &h, &nr_channels, 0);
 
@@ -100,7 +101,7 @@ namespace render
             std::cout << "Mismatch in texture resolutions" << std::endl;
         }
 
-        if (static_cast<int>(type) >= layers_amount) {
+        if (type >= layers_amount) {
             std::cout << "Error!"
                       << "TextureType index is greater than the array size"
                       << std::endl;

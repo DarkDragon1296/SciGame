@@ -30,7 +30,7 @@ class TextureArray {
     inline void get_size(int &w, int &h) const;
     inline int get_layers_amount() const;
 
-    void add_layer(TileTypes type, std::string file_name);
+    void add_layer(int type, std::string file_name);
 
     private:
     void init_texture_array();

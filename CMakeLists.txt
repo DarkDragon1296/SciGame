@@ -72,7 +72,7 @@ target_sources(
   ${PROJECT_NAME}
 
   PRIVATE
-    src/geometry/tile.cpp
+    src/geometry/tile.cpp   src/geometry/entity_geometry.cpp
 
     src/render/Renderer.cpp src/render/Shader.cpp src/render/TextureArray.cpp
 

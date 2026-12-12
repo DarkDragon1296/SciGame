@@ -20,7 +20,7 @@ class Entity {
     float height{};
 
     public:
-    Entity(const glm::vec2 &&pos_, const render::EntityTypes &&type_);
+    Entity(const glm::vec2 &pos_, const render::EntityTypes &type_);
 
     void set_size(float w, float h);
     void set_pos(const glm::vec2 &pos_);

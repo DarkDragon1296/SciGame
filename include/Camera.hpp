@@ -47,7 +47,7 @@ inline void Camera::mv(glm::vec2 vec) {
     view = calc_view(pos);
 }
 
-inline void Camera::tp(glm::vec2 vec) {
+inline void Camera::tp(glm::vec2 vec) { // TODO: set_pos
     pos = vec;
     view = calc_view(pos);
 }

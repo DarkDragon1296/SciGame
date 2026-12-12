@@ -32,9 +32,9 @@ void process_input(render::Window &window, Player &player,
         player.camera.set_zoom(1.0f / 1.015f * player.camera.get_zoom());
 
     if (glm::length(mv_dir) > 0.001f)
-        player.camera.mv(player.get_speed()
-                       * delta_time
-                       * glm::normalize(mv_dir));
+        player.mv(player.get_speed()
+                * delta_time
+                * glm::normalize(mv_dir));
 }
 
 } // namespace player

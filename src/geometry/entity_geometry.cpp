@@ -2,7 +2,7 @@
 
 namespace gmt
 {
-    Entity::Entity(const glm::vec2 &&pos_, const render::EntityTypes &&type_)
+    Entity::Entity(const glm::vec2 &pos_, const render::EntityTypes &type_)
         : pos{pos_}, type{type_}
     {
         calc_entity();

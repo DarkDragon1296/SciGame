@@ -4,11 +4,8 @@
 
 namespace render {
 
-Renderer::Renderer(TileBatch &&tiles_, EntityBatch &&entities_,
-                   Shader &&shader_, const Camera &camera_) 
-    : tiles{std::move(tiles_)},
-      entities{std::move(entities_)},
-      shader{std::move(shader_)},
+Renderer::Renderer(Shader &&shader_, const Camera &camera_) 
+    : shader{std::move(shader_)},
       saved_window_aspect{static_cast<float>(WINDOW_INIT_HEIGHT) /
                           static_cast<float>(WINDOW_INIT_WIDTH)},
       saved_window_zoom{camera_.get_zoom()}
@@ -23,6 +20,14 @@ void Renderer::clear() const {
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
 
+void Renderer::set_entities(const std::vector<gmt::EntityData> &entities_) {
+    entities.set(entities_);
+}
+
+void Renderer::set_tiles(const std::vector<gmt::TileData> &tiles_) {
+    tiles.set(tiles_);
+}
+
 void Renderer::draw(const Camera &camera, const GLuint tile_texture,
                     const GLuint entity_texture) const {
     shader.use();
@@ -31,16 +36,13 @@ void Renderer::draw(const Camera &camera, const GLuint tile_texture,
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D_ARRAY, tile_texture);
 
+    // TODO: [optimization] lifetime long, I can don't update it every frame
     glUniform1i (shader.get_uniform_location("isTextured"), true);
     glUniform1i (shader.get_uniform_location("uTiles"), 0);
 
-    // TODO: add enum class for all types of geometry
-    tiles.draw(2); // 2 triangles per tile
+    tiles.draw(static_cast<GLsizei>(gmt::TrPerObj::TILE));
     glBindTexture(GL_TEXTURE_2D_ARRAY, entity_texture);
-    glUniform1i (shader.get_uniform_location("isTextured"), true);
-    glUniform1i (shader.get_uniform_location("uTiles"), 0);
-    entities.draw(2);
-
+    entities.draw(static_cast<GLsizei>(gmt::TrPerObj::ENTITY));
 }
 
 void Renderer::configure_gl_state() const {

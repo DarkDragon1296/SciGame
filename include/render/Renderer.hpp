@@ -9,22 +9,22 @@
 namespace render {
 
 class Renderer {
-    // TODO: Add dots and segments
     using TileBatch   = RenderableBatch<gmt::TileData,   GL_TRIANGLES>;
     using EntityBatch = RenderableBatch<gmt::EntityData, GL_TRIANGLES>;
 
-    public:
-    TileBatch tiles;
-    EntityBatch entities;
+    TileBatch tiles{};
+    EntityBatch entities{};
     Shader shader;
-    float saved_window_aspect; // TODO: hide it
+    float saved_window_aspect;
     float saved_window_zoom;
+    public:
 
-// TODO: Move TileBatch and EntityBatch from here
-    Renderer(TileBatch &&tiles_, EntityBatch &&entities_,
-             Shader &&shader_, const Camera &camera_); 
+    Renderer(Shader &&shader_, const Camera &camera_); 
 
-    //void set_entities(const EntityBatch &entities);
+// TODO: I'd want to have comfortable system for working with batches, figure
+//       out smth with it
+    void set_entities(const std::vector<gmt::EntityData> &entities_);
+    void set_tiles(const std::vector<gmt::TileData> &tiles_); // TODO: TileRegions
     void draw(const Camera &camera,
               const GLuint tile_texture,
               const GLuint entity_texture) const;

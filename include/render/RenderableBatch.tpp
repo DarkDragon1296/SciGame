@@ -5,17 +5,7 @@ namespace render
 
 // Default ctor
 template <typename T, GLenum MODE> 
-RenderableBatch<T, MODE>::RenderableBatch(const std::vector<T> &batch_)
-    : batch{batch_}
-{
-    init_gl_handles();
-}
-
-// Move ctor from vec
-template <typename T, GLenum MODE> 
-RenderableBatch<T, MODE>::RenderableBatch(std::vector<T> &&_batch) 
-    : batch{std::move(_batch)} 
-{
+RenderableBatch<T, MODE>::RenderableBatch() {
     init_gl_handles();
 }
 
@@ -80,6 +70,13 @@ RenderableBatch<T, MODE> &RenderableBatch<T, MODE>::
 template <typename T, GLenum MODE>
 RenderableBatch<T, MODE>::~RenderableBatch() {
     delete_gl_handles();
+}
+
+template <typename T, GLenum MODE>
+void RenderableBatch<T, MODE>::set(const std::vector<T> &batch_) {
+    delete_gl_handles(); // TODO: [optimization] delete and init is so stupid
+    batch = batch_;      // fix it
+    init_gl_handles();
 }
 
 template <typename T, GLenum MODE>
@@ -157,6 +154,8 @@ template <typename T, GLenum MODE>
 void RenderableBatch<T, MODE>::delete_gl_handles() {
     glDeleteVertexArrays(1, &vao);
     glDeleteBuffers(1, &vbo);
+    vao = 0;
+    vbo = 0;
 }
 
 } // namespace render

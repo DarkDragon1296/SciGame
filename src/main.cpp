@@ -35,6 +35,8 @@ int main() {
 int run_app() {
     ObjsData objs{};
 
+// TODO: I'd add some class of all scene
+
     std::optional<Window> opt = Window::create(WINDOW_INIT_WIDTH,
                                                WINDOW_INIT_HEIGHT, "SciGame",
                                                AspectRatio::AR_16_9);
@@ -78,12 +80,11 @@ int run_app() {
     entity.append_to(objs.entities);
 
     Renderer renderer = {
-        objs.tiles,
-        objs.entities,
         Shader{vshader_path, fshader_path},
         player.camera
     };
 
+    renderer.set_tiles(objs.tiles);
     player.camera.set_zoom(5.0f);
 
     Timer timer;
@@ -115,10 +116,15 @@ int run_app() {
     while (!glfwWindowShouldClose(window.get())) {
         timer.update_accumulator();
 
+        objs.entities.clear();
+
         while(timer.can_step()) {
             process_input(window, player, timer.get_delta_time());
             timer.take_step();
         }
+
+        player.entity.append_to(objs.entities);
+        renderer.set_entities(objs.entities);
 
         renderer.clear();
         renderer.update_camera(window, player.camera);

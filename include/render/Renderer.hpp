@@ -19,7 +19,9 @@ class Renderer {
     float saved_window_zoom;
     public:
 
-    Renderer(Shader &&shader_, const Camera &camera_); 
+    Renderer(Shader &&shader_, const Camera &camera_); // TODO:  
+
+// TODO: set_shader()
 
 // TODO: I'd want to have comfortable system for working with batches, figure
 //       out smth with it

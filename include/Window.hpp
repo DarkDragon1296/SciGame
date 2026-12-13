@@ -36,7 +36,8 @@ class Window {
     /// Also calls glfwMakeContextCurrent 
     /// on the handle if successfully inited 
     static std::optional<Window> create(int width, int height,
-                                        const char *name, AspectRatio aspect_ratio_);
+                                        const char *name,
+                                        AspectRatio aspect_ratio_);
 
     /// I trust that the programmer will use this function responsibly
     inline GLFWwindow *get() {

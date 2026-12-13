@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Camera.hpp"
-#include "Window.hpp"
+#include <GLFW/glfw3.h>
 #include "geometry/entity_geometry.hpp"
 
 namespace player {
@@ -28,7 +28,7 @@ class Player {
     inline float get_speed() const;
 };
 
-void process_input(render::Window &window, Player &player,
+void process_input(GLFWwindow *window, Player &player,
                    const float delta_time);
 
 inline void Player::mv(glm::vec2 vec) { // TODO: not inline

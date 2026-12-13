@@ -4,7 +4,7 @@ namespace render
 {
 
 enum class TextureParameters {
-    SPRITE_RESOLUTION = 16
+    SPRITE_RESOLUTION = 16 // TODO: TILE_RESOLUTION
 };
 
 enum class TileTypes {

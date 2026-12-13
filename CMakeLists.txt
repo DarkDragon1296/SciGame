@@ -74,10 +74,12 @@ target_sources(
   PRIVATE
     src/geometry/tile.cpp   src/geometry/entity_geometry.cpp
 
-    src/render/Renderer.cpp src/render/Shader.cpp src/render/TextureArray.cpp
+    src/render/Renderer.cpp src/render/Scene.cpp
+    src/render/Shader.cpp   src/render/TextureArray.cpp
 
-    src/glad.cpp            src/main.cpp          src/Player.cpp
-    src/stb_impl.cpp        src/Timer.cpp         src/Window.cpp
+    src/glad.cpp            src/main.cpp
+    src/Player.cpp          src/stb_impl.cpp
+    src/Timer.cpp           src/Window.cpp
 )
 
 target_link_libraries(

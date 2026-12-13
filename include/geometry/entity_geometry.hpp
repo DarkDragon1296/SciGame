@@ -16,8 +16,8 @@ class Entity {
     glm::vec2 pos;
     render::EntityTypes type;
     EntityData data{};
-    float width{};
-    float height{};
+    float width{1.0f};
+    float height{1.0f};
 
     public:
     Entity(const glm::vec2 &pos_, const render::EntityTypes &type_);

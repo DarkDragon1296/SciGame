@@ -1,34 +1,32 @@
 #pragma once
 
+#include <utility>
+
 namespace render
 {
 
-// Default ctor
 template <typename T, GLenum MODE> 
 RenderableBatch<T, MODE>::RenderableBatch() {
     init_gl_handles();
+    bind_buffer_data();
 }
 
-// Copy ctor
 template <typename T, GLenum MODE>
 RenderableBatch<T, MODE>::RenderableBatch(const RenderableBatch &rhs)
     : batch{rhs.batch} 
 {
-    init_gl_handles();
+    if (rhs.vao != 0) {
+        init_gl_handles();
+        bind_buffer_data();
+    }
 }
 
-// Move ctor
 template <typename T, GLenum MODE>
-RenderableBatch<T, MODE>::RenderableBatch(RenderableBatch &&rhs)
-    : batch{std::move(rhs.batch)}, 
-      vbo{rhs.vbo}, 
-      vao{rhs.vao}
-{
-    rhs.vbo = 0;
-    rhs.vao = 0;
-}
+RenderableBatch<T, MODE>::RenderableBatch(RenderableBatch &&rhs) noexcept
+    : batch{std::exchange(rhs.batch, {})},
+      vbo{std::exchange(rhs.vbo, 0)}, 
+      vao{std::exchange(rhs.vao, 0)} {}
 
-// Copy assign
 template <typename T, GLenum MODE>
 RenderableBatch<T, MODE> &RenderableBatch<T, MODE>::
                           operator=(const RenderableBatch &rhs)
@@ -37,31 +35,34 @@ RenderableBatch<T, MODE> &RenderableBatch<T, MODE>::
         return *this;
 
     batch = rhs.batch;
-    if (vao == 0 || vbo == 0) { // Moved-from state, needs init for gl
-        init_gl_handles();      // handles. Also change buffer data
-                                // according the new vec
-    } else { // We already have allocated vao and vbo, just
-                // change buffer data to reflect current vec
-        bind_buffer_data(); 
+
+    if (rhs.vao == 0) {
+        cleanup_gl_handles();
+        return *this;
     }
+
+    if (vao == 0 || vbo == 0) {
+        cleanup_gl_handles();
+        init_gl_handles();
+    }
+
+    bind_buffer_data(); 
 
     return *this;
 }
 
-// Move assign
 template <typename T, GLenum MODE>
 RenderableBatch<T, MODE> &RenderableBatch<T, MODE>::
-                          operator=(RenderableBatch &&rhs)
+                          operator=(RenderableBatch &&rhs) noexcept
 {
     if (this == &rhs)
         return *this;
 
-    batch = std::move(rhs.batch);
-    delete_gl_handles();
-    vbo = rhs.vbo;
-    rhs.vbo = 0;
-    vao = rhs.vao;
-    rhs.vao = 0;
+    cleanup_gl_handles();
+
+    batch = std::exchange(rhs.batch, {});
+    vao = std::exchange(rhs.vao, 0);
+    vbo = std::exchange(rhs.vbo, 0);
 
     return *this;
 }
@@ -69,14 +70,15 @@ RenderableBatch<T, MODE> &RenderableBatch<T, MODE>::
 // Dtor
 template <typename T, GLenum MODE>
 RenderableBatch<T, MODE>::~RenderableBatch() {
-    delete_gl_handles();
+    cleanup_gl_handles();
 }
 
 template <typename T, GLenum MODE>
 void RenderableBatch<T, MODE>::set(const std::vector<T> &batch_) {
-    delete_gl_handles(); // TODO: [optimization] delete and init is so stupid
+    cleanup_gl_handles(); // TODO: [optimization] delete and init is so stupid
     batch = batch_;      // fix it
     init_gl_handles();
+    bind_buffer_data();
 }
 
 template <typename T, GLenum MODE>
@@ -124,7 +126,6 @@ void RenderableBatch<T, MODE>::init_gl_handles() {
     glBindVertexArray(vao);
 
     glGenBuffers(1, &vbo);
-    bind_buffer_data();
 }
 
 template <typename T, GLenum MODE>
@@ -151,11 +152,15 @@ void RenderableBatch<T, MODE>::bind_buffer_data() {
 
 
 template <typename T, GLenum MODE>
-void RenderableBatch<T, MODE>::delete_gl_handles() {
-    glDeleteVertexArrays(1, &vao);
-    glDeleteBuffers(1, &vbo);
-    vao = 0;
-    vbo = 0;
+void RenderableBatch<T, MODE>::cleanup_gl_handles() noexcept {
+    if (vao != 0) {
+        glDeleteVertexArrays(1, &vao);
+        vao = 0;
+    }
+    if (vbo != 0) {
+        glDeleteBuffers(1, &vbo);
+        vbo = 0;
+    }
 }
 
 } // namespace render

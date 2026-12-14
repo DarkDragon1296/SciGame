@@ -7,13 +7,14 @@
 #include "render/Renderer.hpp"
 #include "render/TextureArray.hpp"
 
-namespace render
+namespace render // TODO: namespace scene
 {
 
 class Scene {
     player::Player player{glm::vec2(0.0f, 0.0f)};
     Renderer renderer;
     gmt::ObjsData data{};
+    size_t frame_number; // TODO: move to timer
 
     TextureArray tile_tex_arr{static_cast // TODO: remove
                               <int>(TextureParameters::SPRITE_RESOLUTION),

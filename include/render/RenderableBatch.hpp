@@ -18,12 +18,12 @@ class RenderableBatch {
     GLuint vbo = 0, vao = 0;
 
     public:
-    RenderableBatch();                                      // Default ctor
-    RenderableBatch(const RenderableBatch &rhs);            // Copy ctor
-    RenderableBatch(RenderableBatch &&rhs);                 // Move ctor
-    RenderableBatch &operator=(const RenderableBatch &rhs); // Copy assign
-    RenderableBatch &operator=(RenderableBatch &&rhs);      // Move assign
-    ~RenderableBatch();                                     // Dtor
+    RenderableBatch();
+    RenderableBatch(const RenderableBatch &rhs);
+    RenderableBatch(RenderableBatch &&rhs) noexcept;
+    RenderableBatch &operator=(const RenderableBatch &rhs);
+    RenderableBatch &operator=(RenderableBatch &&rhs) noexcept;
+    ~RenderableBatch();
 
     void set(const std::vector<T> &batch_);
     void draw(GLsizei tr_amount) const;
@@ -31,7 +31,7 @@ class RenderableBatch {
     private:
     void init_gl_handles();
     void bind_buffer_data();
-    void delete_gl_handles();
+    void cleanup_gl_handles() noexcept;
 };
 
 } // namespace render

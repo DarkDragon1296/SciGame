@@ -34,13 +34,13 @@ void Renderer::draw(const Camera &camera, const GLuint tile_texture,
     apply_camera(camera);
 
     glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D_ARRAY, tile_texture);
 
+    glBindTexture(GL_TEXTURE_2D_ARRAY, tile_texture);
     // TODO: [optimization] lifetime long, I can don't update it every frame
     glUniform1i (shader.get_uniform_location("isTextured"), true);
     glUniform1i (shader.get_uniform_location("uTiles"), 0);
-
     tiles.draw(static_cast<GLsizei>(gmt::TrPerObj::TILE));
+
     glBindTexture(GL_TEXTURE_2D_ARRAY, entity_texture);
     entities.draw(static_cast<GLsizei>(gmt::TrPerObj::ENTITY));
 }

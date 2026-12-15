@@ -10,8 +10,7 @@
 
 namespace render {
 
-/// T must be a type that consists ONLY and ONLY of glm::vec3's
-/// Since T will be interpreted as an array of float coordinates in 3D
+// T must be a type that consists ONLY and ONLY of glm::vec3's
 template <typename T, GLenum MODE> 
 class RenderableBatch {
     std::vector<T> batch{};
@@ -19,9 +18,9 @@ class RenderableBatch {
 
     public:
     RenderableBatch();
-    RenderableBatch(const RenderableBatch &rhs);
+    RenderableBatch(const RenderableBatch &rhs) = delete;
     RenderableBatch(RenderableBatch &&rhs) noexcept;
-    RenderableBatch &operator=(const RenderableBatch &rhs);
+    RenderableBatch &operator=(const RenderableBatch &rhs) = delete;
     RenderableBatch &operator=(RenderableBatch &&rhs) noexcept;
     ~RenderableBatch();
 

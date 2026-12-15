@@ -6,8 +6,44 @@
 
 namespace render {
 
-Shader::~Shader() {
-    delete_shader();
+Shader::Shader(const char *vertex_path, const char *fragment_path) {
+    std::string vertex_code   = get_code(vertex_path);
+    std::string fragment_code = get_code(fragment_path);
+
+    const char *vshader_code = vertex_code.c_str();
+    const char *fshader_code = fragment_code.c_str();
+
+    int success;
+    char info_log[512];
+    uint vertex = load_shader(vshader_code, GL_VERTEX_SHADER, success);
+
+    if (!success) {
+        glGetShaderInfoLog(vertex, 512, NULL, info_log);
+        std::cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n"
+                  << info_log
+                  << std::endl;
+    }
+
+    uint fragment = load_shader(fshader_code, GL_FRAGMENT_SHADER, success);
+
+    if (!success) {
+        glGetShaderInfoLog(fragment, 512, NULL, info_log);
+        std::cout << "ERROR::SHADER::FRAGMENT::COMPILATION_FAILED\n"
+                  << info_log
+                  << std::endl;
+    }
+
+    compile_shader(vertex, fragment, success);
+
+    if (!success) {
+        glGetProgramInfoLog(id, 512, NULL, info_log);
+        std::cout << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n"
+                  << info_log
+                  << std::endl;
+    }
+
+    glDeleteShader(vertex);
+    glDeleteShader(fragment);
 }
 
 Shader::Shader(Shader &&rhs) noexcept : id{rhs.id} {
@@ -25,74 +61,44 @@ Shader &Shader::operator=(Shader &&rhs) noexcept {
     return *this;
 }
 
-void Shader::delete_shader() {
-    glDeleteProgram(id);
+Shader::~Shader() {
+    delete_shader();
 }
 
-// TODO: tidy this up
-Shader::Shader(const char *vertex_path, const char *fragment_path) {
-  std::string vertex_code;
-  std::string fragment_code;
-  std::ifstream vshader_file;
-  std::ifstream fshader_file;
+std::string Shader::get_code(const char *path) const {
+    std::ifstream file;
+    file.exceptions(std::ifstream::failbit | std::ifstream::badbit);
+    file.open(path);
 
-  vshader_file.exceptions(std::ifstream::failbit | std::ifstream::badbit);
-  fshader_file.exceptions(std::ifstream::failbit | std::ifstream::badbit);
-  vshader_file.open(vertex_path);
-  fshader_file.open(fragment_path);
-  std::stringstream vshader_stream, fshader_stream;
-  vshader_stream << vshader_file.rdbuf();
-  fshader_stream << fshader_file.rdbuf();
-  vshader_file.close();
-  fshader_file.close();
-  vertex_code   = vshader_stream.str();
-  fragment_code = fshader_stream.str();
+    std::stringstream stream;
+    stream << file.rdbuf();
 
-  const char *vshader_code = vertex_code.c_str();
-  const char *fshader_code = fragment_code.c_str();
+    file.close();
+    return stream.str();
+}
 
-  uint vertex, fragment;
-  int success;
-  char info_log[512];
+uint Shader::load_shader(const char *code, const GLenum &type, int &success) const {
+    uint shader = glCreateShader(type);
+    glShaderSource(shader, 1, &code, NULL);
+    glCompileShader(shader);
+    glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
 
-  vertex = glCreateShader(GL_VERTEX_SHADER);
-  glShaderSource(vertex, 1, &vshader_code, NULL);
-  glCompileShader(vertex);
-  glGetShaderiv(vertex, GL_COMPILE_STATUS, &success);
+    return shader;
+}
 
-  if (!success) {
-    glGetShaderInfoLog(vertex, 512, NULL, info_log);
-    std::cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n"
-              << info_log
-              << std::endl;
-  }
+void Shader::compile_shader(const uint &vertex_shader,
+                            const uint &fragment_shader,
+                            int &success)
+{
+    id = glCreateProgram();
+    glAttachShader(id, vertex_shader);
+    glAttachShader(id, fragment_shader);
+    glLinkProgram(id);
+    glGetProgramiv(id, GL_LINK_STATUS, &success);
+}
 
-  fragment = glCreateShader(GL_FRAGMENT_SHADER);
-  glShaderSource(fragment, 1, &fshader_code, NULL);
-  glCompileShader(fragment);
-  glGetShaderiv(fragment, GL_COMPILE_STATUS, &success);
-
-  if (!success) {
-    glGetShaderInfoLog(fragment, 512, NULL, info_log);
-    std::cout << "ERROR::SHADER::FRAGMENT::COMPILATION_FAILED\n"
-              << info_log
-              << std::endl;
-  }
-
-  id = glCreateProgram();
-  glAttachShader(id, vertex);
-  glAttachShader(id, fragment);
-  glLinkProgram(id);
-  glGetProgramiv(id, GL_LINK_STATUS, &success);
-  if (!success) {
-    glGetProgramInfoLog(id, 512, NULL, info_log);
-    std::cout << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n"
-              << info_log
-              << std::endl;
-  }
-
-  glDeleteShader(vertex);
-  glDeleteShader(fragment);
+void Shader::delete_shader() {
+    glDeleteProgram(id);
 }
 
 } // namespace render

@@ -12,44 +12,10 @@ RenderableBatch<T, MODE>::RenderableBatch() {
 }
 
 template <typename T, GLenum MODE>
-RenderableBatch<T, MODE>::RenderableBatch(const RenderableBatch &rhs)
-    : batch{rhs.batch} 
-{
-    if (rhs.vao != 0) {
-        init_gl_handles();
-        bind_buffer_data();
-    }
-}
-
-template <typename T, GLenum MODE>
 RenderableBatch<T, MODE>::RenderableBatch(RenderableBatch &&rhs) noexcept
     : batch{std::exchange(rhs.batch, {})},
       vbo{std::exchange(rhs.vbo, 0)}, 
       vao{std::exchange(rhs.vao, 0)} {}
-
-template <typename T, GLenum MODE>
-RenderableBatch<T, MODE> &RenderableBatch<T, MODE>::
-                          operator=(const RenderableBatch &rhs)
-{
-    if (this == &rhs)
-        return *this;
-
-    batch = rhs.batch;
-
-    if (rhs.vao == 0) {
-        cleanup_gl_handles();
-        return *this;
-    }
-
-    if (vao == 0 || vbo == 0) {
-        cleanup_gl_handles();
-        init_gl_handles();
-    }
-
-    bind_buffer_data(); 
-
-    return *this;
-}
 
 template <typename T, GLenum MODE>
 RenderableBatch<T, MODE> &RenderableBatch<T, MODE>::
@@ -67,7 +33,6 @@ RenderableBatch<T, MODE> &RenderableBatch<T, MODE>::
     return *this;
 }
 
-// Dtor
 template <typename T, GLenum MODE>
 RenderableBatch<T, MODE>::~RenderableBatch() {
     cleanup_gl_handles();
@@ -75,18 +40,14 @@ RenderableBatch<T, MODE>::~RenderableBatch() {
 
 template <typename T, GLenum MODE>
 void RenderableBatch<T, MODE>::set(const std::vector<T> &batch_) {
-    cleanup_gl_handles(); // TODO: [optimization] delete and init is so stupid
-    batch = batch_;      // fix it
-    init_gl_handles();
+    batch = batch_;
     bind_buffer_data();
 }
 
 template <typename T, GLenum MODE>
 void RenderableBatch<T, MODE>::draw(GLsizei tr_amount) const {
-    if (vao == 0 || vbo == 0)
-        return;
+    assert(vao != 0 && vbo != 0);
 
-    glBindVertexArray(vao);
     GLsizei vertices_amount = static_cast<GLsizei>(batch.size());
 
     switch (MODE)
@@ -115,6 +76,7 @@ void RenderableBatch<T, MODE>::draw(GLsizei tr_amount) const {
         std::cout << "Unknown render type" << std::endl;
     }
 
+    glBindVertexArray(vao);
     glDrawArrays(MODE, 0, vertices_amount * tr_amount);
 }
 
@@ -126,16 +88,19 @@ void RenderableBatch<T, MODE>::init_gl_handles() {
     glBindVertexArray(vao);
 
     glGenBuffers(1, &vbo);
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
 }
 
 template <typename T, GLenum MODE>
 void RenderableBatch<T, MODE>::bind_buffer_data() {
-    assert(vbo);
+    assert(vbo != 0);
 
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
     glBufferData(GL_ARRAY_BUFFER, 
                     (GLsizeiptr)(batch.size() * sizeof(T)), 
                     batch.data(), GL_STATIC_DRAW);
+
+    glBindVertexArray(vao);
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(gmt::Verticle),
                             reinterpret_cast<void *>(offsetof(gmt::Verticle,
                                                             pos)));

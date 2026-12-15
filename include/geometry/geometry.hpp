@@ -12,7 +12,7 @@ enum class TrPerObj {
 };
 
 struct ObjsData {
-    std::vector<TileData> tiles; // TODO: it must be smwhr smarter
+    std::vector<TileData> tiles;
     std::vector<EntityData> entities;
 };
 

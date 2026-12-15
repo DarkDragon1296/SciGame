@@ -7,6 +7,9 @@
 
 namespace render
 {
+// TODO: del comments at Big V
+//       del copy_*
+//       Move constructor std::move -> std::exchange()
     // Default ctor
     TextureArray::TextureArray(const int &&width_,
                                const int &&height_,
@@ -55,14 +58,17 @@ namespace render
         if (this == &rhs)
             return *this;
 
+// TODO: if id != 0
         delete_texture();
 
+// TODO: std::move -> std::exchange()
         textures = std::move(rhs.textures);
         width = rhs.width;
         height = rhs.height;
         layers_amount = rhs.layers_amount;
-        id = rhs.id;
 
+// TODO: std::exchange
+        id = rhs.id;
         rhs.id = 0;
 
         return *this;
@@ -88,8 +94,7 @@ namespace render
         glBindTexture(GL_TEXTURE_2D_ARRAY, 0);
     }
 
-// TODO: I forgot to save layer
-// TODO: Maybe I will use different types of texture, so I should to use type like int
+// TODO: Add field of std::vector of each layer and save all data there
     void TextureArray::add_layer(int type, std::string file_name) {
         int w, h, nr_channels;
 
@@ -117,6 +122,7 @@ namespace render
     }
 
     void TextureArray::delete_texture() {
+// TODO: if id != 0
         glDeleteTextures(1, &id);
         id = 0;
     }

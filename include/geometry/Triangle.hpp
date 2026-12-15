@@ -5,7 +5,7 @@
 
 namespace gmt {
 
-struct Verticle { // TODO: rename
+struct Verticle {
     glm::vec3 pos;
     glm::vec2 texture_pos;
     float layer;
@@ -15,6 +15,7 @@ struct Triangle {
     Verticle dots[3];
 };
 
+// TODO: I don't know if I need in this class
 class TrData {
     public:
 
@@ -23,7 +24,7 @@ class TrData {
         tr.push_back(triangle);
     }
 
-    std::vector<Triangle> &&move_tr(void) {
+    std::vector<Triangle> &&move_tr(void) { // TODO: DEL IT
         return std::move(tr);
     }
 

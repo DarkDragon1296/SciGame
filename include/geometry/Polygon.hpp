@@ -1,3 +1,4 @@
+// TODO: Maybe I don't want to see that file here, I'd want to remove it
 #pragma once
 
 #include "Triangle.hpp"

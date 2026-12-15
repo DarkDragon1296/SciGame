@@ -16,6 +16,10 @@ class TextureArray {
     GLuint id = 0;
 
     public:
+// TODO:
+// Gig V move_* is noexcept
+//       copy_* is = delete
+// Delete comments at Big V 
     TextureArray(const int &&width_,
                  const int &&height_,
                  const int &&layers_amount_);         // Default ctor

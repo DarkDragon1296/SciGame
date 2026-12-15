@@ -7,16 +7,21 @@
 #include "render/Renderer.hpp"
 #include "render/TextureArray.hpp"
 
-namespace render // TODO: namespace scene
+namespace render // TODO: rename to "namespace scene"
 {
 
 class Scene {
     player::Player player{glm::vec2(0.0f, 0.0f)};
     Renderer renderer;
     gmt::ObjsData data{};
-    size_t frame_number; // TODO: move to timer
 
-    TextureArray tile_tex_arr{static_cast // TODO: remove
+// TODO: I'd want to see that field at timer
+//       and process_logic() should takes const ref of Timer
+    size_t frame_number;
+
+// TODO: I'd want to move all TextureArrays to some struct (or class) to reduce
+//       amount of variables with that
+    TextureArray tile_tex_arr{static_cast
                               <int>(TextureParameters::SPRITE_RESOLUTION),
                               static_cast
                               <int>(TextureParameters::SPRITE_RESOLUTION),

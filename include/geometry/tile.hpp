@@ -33,13 +33,17 @@ class Chunk {
 
     void set_chunk_pos(int x, int y);
     void set_tile(size_t x, size_t y, render::TileTypes type);
-    render::TileTypes get_type(size_t x, size_t y) const;
-    void append_to(std::vector<TileData> &tile_data_dest) const;
+    render::TileTypes get_type(size_t x, size_t y) const; // TODO: rename to "get_tile_type"
+    void append_to(std::vector<TileData> &tile_data_dest) const; // TODO: it should be smarter,
+                                                                 //       add smart checking of
+                                                                 //       changes
 
     private:
     void calc_tile(size_t x, size_t y);
 };
 
-// TODO: I can add chunk map with global coordinates
+// TODO: I want to see class of Level or Map
+//       it should to contain array of chunks, checking of their changing,
+//       smart changes upload etc
 
 } // namespace gmt

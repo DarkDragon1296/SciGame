@@ -12,6 +12,7 @@ struct EntityData {
     std::array<Triangle, 2> tr;
 };
 
+// TODO: maybe I mark that class like basic
 class Entity {
     glm::vec2 pos;
     render::EntityTypes type;

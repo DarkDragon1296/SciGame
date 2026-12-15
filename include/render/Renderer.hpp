@@ -19,20 +19,21 @@ class Renderer {
     float saved_window_zoom;
     public:
 
-    Renderer(Shader &&shader_, const Camera &camera_); // TODO:  
+    Renderer(Shader &&shader_, const Camera &camera_);
 
-// TODO: set_shader()
+// TODO: Add method set_shader()
+// It must give ability to change shaders for renderer object
 
-// TODO: I'd want to have comfortable system for working with batches, figure
-//       out smth with it
+// TODO: If we set smth like entity, tiles etc, we should to save it at ObjsData
+//       object. You should to del TileBatch and EntityBatch objs from that
+//       class and add ObjsData and save all data there
     void set_entities(const std::vector<gmt::EntityData> &entities_);
     void set_tiles(const std::vector<gmt::TileData> &tiles_); // TODO: TileRegions
     void draw(const Camera &camera,
               const GLuint tile_texture,
               const GLuint entity_texture) const;
 
-    // TODO: maybe it should to be renamed and maybe I should to put here 
-    //       realization of texture update
+    // TODO: rename that method to update_viewport()
     void update_camera(Window &window, const Camera &camera);
     void clear() const;
 

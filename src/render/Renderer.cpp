@@ -92,7 +92,9 @@ void Renderer::update_camera(Window &window, const Camera &camera) {
         saved_window_zoom = zoom;
 
         const float zoom_aspect = zoom * aspect;
-        float resolution; // TODO: it should be equals w / h  (not h / w)
+// TODO: resolution should be equal to (width / height),
+//       now it is (height / width), fix it at that method
+        float resolution;
 
         switch (window.get_aspect_ratio())
         {

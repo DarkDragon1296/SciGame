@@ -9,20 +9,23 @@
 namespace render {
 
 class Renderer {
+    struct Viewport {
+        float aspect{};
+        float zoom{};
+    };
+
     using TileBatch   = RenderableBatch<gmt::TileData,   GL_TRIANGLES>;
     using EntityBatch = RenderableBatch<gmt::EntityData, GL_TRIANGLES>;
 
     TileBatch tiles{};
     EntityBatch entities{};
     Shader shader;
-    float saved_window_aspect;
-    float saved_window_zoom;
-    public:
+    Viewport saved_viewport{};
 
+    public:
     Renderer(Shader &&shader_, const Camera &camera_);
 
-// TODO: Add method set_shader()
-// It must give ability to change shaders for renderer object
+    Shader set_shader(Shader shader_);
 
 // TODO: If we set smth like entity, tiles etc, we should to save it at ObjsData
 //       object. You should to del TileBatch and EntityBatch objs from that
@@ -34,7 +37,7 @@ class Renderer {
               const GLuint entity_texture) const;
 
     // TODO: rename that method to update_viewport()
-    void update_camera(Window &window, const Camera &camera);
+    void update_viewport(Window &window, const Camera &camera);
     void clear() const;
 
     private:

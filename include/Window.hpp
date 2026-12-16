@@ -4,7 +4,7 @@
 #include <memory>
 #include <optional>
 
-namespace render { // TODO: Rename
+namespace render { // TODO: Rename to "namespace window"
 
 enum class AspectRatio {
     AR_NONE,

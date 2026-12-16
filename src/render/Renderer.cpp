@@ -6,13 +6,19 @@ namespace render {
 
 Renderer::Renderer(Shader &&shader_, const Camera &camera_) 
     : shader{std::move(shader_)},
-      saved_window_aspect{static_cast<float>(WINDOW_INIT_HEIGHT) /
-                          static_cast<float>(WINDOW_INIT_WIDTH)},
-      saved_window_zoom{camera_.get_zoom()}
+      saved_viewport{static_cast<float>(WINDOW_INIT_HEIGHT) /
+                     static_cast<float>(WINDOW_INIT_WIDTH),
+                     camera_.get_zoom()}
 {
     configure_gl_state();
     shader.use();
     init_matrices(camera_);
+}
+
+Shader Renderer::set_shader(Shader shader_) {
+    Shader old_shader = std::move(shader);
+    old_shader = std::move(shader_);
+    return old_shader;
 }
 
 void Renderer::clear() const {
@@ -79,17 +85,17 @@ void Renderer::init_matrices(const Camera &camera) const {
                        1, GL_FALSE, glm::value_ptr(projection));
 }
 
-void Renderer::update_camera(Window &window, const Camera &camera) {
+void Renderer::update_viewport(Window &window, const Camera &camera) {
     int width, height;
     glfwGetWindowSize(window.get(), &width, &height);
     const float aspect = static_cast<float>(height) / static_cast<float>(width);
     const float zoom = camera.get_zoom();
 
-    if (!gmt::is_zero(aspect - saved_window_aspect) ||
-        !gmt::is_zero(zoom - saved_window_zoom))
+    if (!gmt::is_zero(aspect - saved_viewport.aspect) ||
+        !gmt::is_zero(zoom - saved_viewport.zoom))
     {
-        saved_window_aspect = aspect;
-        saved_window_zoom = zoom;
+        saved_viewport.aspect = aspect;
+        saved_viewport.zoom = zoom;
 
         const float zoom_aspect = zoom * aspect;
 // TODO: resolution should be equal to (width / height),

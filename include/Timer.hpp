@@ -4,6 +4,7 @@ namespace timer
 {
 
 class Timer {
+// TODO: add frame_counter, increase it every take_step()
     float delta_time = 1.0f / 60.0f;
     float previous_time = 0.0f;
     float current_time = 0.0f;

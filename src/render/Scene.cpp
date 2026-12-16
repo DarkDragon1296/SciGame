@@ -42,7 +42,7 @@ void Scene::update() {
 
 void Scene::render(Window &window) {
     renderer.clear();
-    renderer.update_camera(window, player.camera);
+    renderer.update_viewport(window, player.camera);
     renderer.draw(player.camera, tile_tex_arr.get_id(),
                                  entity_tex_arr.get_id());
 }

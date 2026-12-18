@@ -13,7 +13,7 @@ namespace render // TODO: rename to "namespace scene"
 class Scene {
     player::Player player{glm::vec2(0.0f, 0.0f)};
     Renderer renderer;
-    gmt::ObjsData data{};
+    //gmt::ObjsData data{};
 
 // TODO: I'd want to see that field at timer
 //       and process_logic() should takes const ref of Timer
@@ -33,6 +33,7 @@ class Scene {
                                 <int>(TextureParameters::SPRITE_RESOLUTION),
                                 static_cast<int>(TileTypes::AMOUNT)};
 
+    gmt::Chunk chunk{}; // TODO: tmp
     public:
     Scene(Shader &&shader_);
 

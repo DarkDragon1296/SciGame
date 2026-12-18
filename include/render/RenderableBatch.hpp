@@ -13,7 +13,7 @@ namespace render {
 // T must be a type that consists ONLY and ONLY of glm::vec3's
 template <typename T, GLenum MODE> 
 class RenderableBatch {
-    std::vector<T> batch{};
+    //std::vector<T> batch{};
     GLuint vbo = 0, vao = 0;
 
     public:
@@ -24,12 +24,11 @@ class RenderableBatch {
     RenderableBatch &operator=(RenderableBatch &&rhs) noexcept;
     ~RenderableBatch();
 
-    void set(const std::vector<T> &batch_);
-    void draw(GLsizei tr_amount) const;
+    void draw(const std::vector<T> &batch, const GLsizei tr_amount);
 
     private:
     void init_gl_handles();
-    void bind_buffer_data();
+    void bind_buffer_data(const std::vector<T> &batch);
     void cleanup_gl_handles() noexcept;
 };
 

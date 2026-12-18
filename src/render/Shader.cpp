@@ -42,6 +42,8 @@ Shader::Shader(const char *vertex_path, const char *fragment_path) {
                   << std::endl;
     }
 
+    glUniform1i(get_uniform_location("isTextured"), false);
+
     glDeleteShader(vertex);
     glDeleteShader(fragment);
 }

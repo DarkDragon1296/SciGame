@@ -15,7 +15,7 @@ void Chunk::set_chunk_pos(int x, int y) {
 
     for (size_t i = 0; i < CHUNK_SZ; i++) {
         for (size_t j = 0; j < CHUNK_SZ; j++) {
-            if (get_type(i, j) != render::TileTypes::NONE)
+            if (get_tile_type(i, j) != render::TileTypes::NONE)
                 calc_tile(i, j);
         }
     }
@@ -28,13 +28,13 @@ void Chunk::set_tile(size_t x, size_t y, render::TileTypes type) {
     calc_tile(x, y);
 }
 
-render::TileTypes Chunk::get_type(size_t x, size_t y) const {
+render::TileTypes Chunk::get_tile_type(size_t x, size_t y) const {
     const size_t CHUNK_SZ = static_cast<size_t>(TileProperties::CHUNK_SIZE);
     return info[x + y * CHUNK_SZ].type;
 }
 
-void Chunk::append_to(std::vector<TileData> &tile_data_dest) const {
-    tile_data_dest.insert(tile_data_dest.end(), data.begin(), data.end());
+const std::vector <TileData> &Chunk::get_data() const {
+    return data;
 }
 
 void Chunk::calc_tile(size_t x, size_t y) {

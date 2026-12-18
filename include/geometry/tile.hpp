@@ -21,22 +21,22 @@ struct TileData {
 };
 
 class Chunk {
-    int chunk_pos_x{}, chunk_pos_y{};
     std::vector<TileInfo> info{static_cast<size_t>(TileProperties::CHUNK_SIZE) *
                                static_cast<size_t>(TileProperties::CHUNK_SIZE)};
 
     std::vector<TileData> data{static_cast<size_t>(TileProperties::CHUNK_SIZE) *
                                static_cast<size_t>(TileProperties::CHUNK_SIZE)};
+    int chunk_pos_x{}, chunk_pos_y{};
+    bool is_updated{true}; // TODO: write smth
     public:
 
-    Chunk();
+    Chunk(); // TODO: chunk pos
 
     void set_chunk_pos(int x, int y);
     void set_tile(size_t x, size_t y, render::TileTypes type);
-    render::TileTypes get_type(size_t x, size_t y) const; // TODO: rename to "get_tile_type"
-    void append_to(std::vector<TileData> &tile_data_dest) const; // TODO: it should be smarter,
-                                                                 //       add smart checking of
-                                                                 //       changes
+    render::TileTypes get_tile_type(size_t x, size_t y) const;
+    const std::vector <TileData> &get_data() const;
+    bool check_update() const;
 
     private:
     void calc_tile(size_t x, size_t y);

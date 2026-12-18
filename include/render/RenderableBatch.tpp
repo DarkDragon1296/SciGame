@@ -8,13 +8,12 @@ namespace render
 template <typename T, GLenum MODE> 
 RenderableBatch<T, MODE>::RenderableBatch() {
     init_gl_handles();
-    bind_buffer_data();
+    bind_buffer_data({});
 }
 
 template <typename T, GLenum MODE>
 RenderableBatch<T, MODE>::RenderableBatch(RenderableBatch &&rhs) noexcept
-    : batch{std::exchange(rhs.batch, {})},
-      vbo{std::exchange(rhs.vbo, 0)}, 
+    : vbo{std::exchange(rhs.vbo, 0)}, 
       vao{std::exchange(rhs.vao, 0)} {}
 
 template <typename T, GLenum MODE>
@@ -26,7 +25,6 @@ RenderableBatch<T, MODE> &RenderableBatch<T, MODE>::
 
     cleanup_gl_handles();
 
-    batch = std::exchange(rhs.batch, {});
     vao = std::exchange(rhs.vao, 0);
     vbo = std::exchange(rhs.vbo, 0);
 
@@ -39,16 +37,13 @@ RenderableBatch<T, MODE>::~RenderableBatch() {
 }
 
 template <typename T, GLenum MODE>
-void RenderableBatch<T, MODE>::set(const std::vector<T> &batch_) {
-    batch = batch_;
-    bind_buffer_data();
-}
-
-template <typename T, GLenum MODE>
-void RenderableBatch<T, MODE>::draw(GLsizei tr_amount) const {
+void RenderableBatch<T, MODE>::draw(const std::vector<T> &batch,
+                                    const GLsizei tr_amount)
+{
     assert(vao != 0 && vbo != 0);
 
     GLsizei vertices_amount = static_cast<GLsizei>(batch.size());
+    bind_buffer_data(batch);
 
     switch (MODE)
     {
@@ -92,7 +87,7 @@ void RenderableBatch<T, MODE>::init_gl_handles() {
 }
 
 template <typename T, GLenum MODE>
-void RenderableBatch<T, MODE>::bind_buffer_data() {
+void RenderableBatch<T, MODE>::bind_buffer_data(const std::vector<T> &batch) {
     assert(vbo != 0);
 
     glBindBuffer(GL_ARRAY_BUFFER, vbo);

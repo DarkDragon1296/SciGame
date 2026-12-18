@@ -15,8 +15,6 @@ void Scene::process_logic(GLFWwindow *window, float delta_time) {
 }
 
 void Scene::update() {
-
-    gmt::Chunk chunk; // TODO: tmp
     chunk.set_chunk_pos(0, 0);
     const size_t CS = static_cast<size_t>(gmt::TileProperties::CHUNK_SIZE);
     for (size_t i = 0; i < CS; i++) {
@@ -30,21 +28,16 @@ void Scene::update() {
             }
         }
     }
+    //data.entities.clear();
+    //data.tiles.clear();
 
-    data.entities.clear();
-    data.tiles.clear();
-
-    player.entity.append_to(data.entities); // TODO: It's not good, too slow
-    chunk.append_to(data.tiles);
-    renderer.set_entities(data.entities);
-    renderer.set_tiles(data.tiles);
+    //player.entity.append_to(data.entities); // TODO: It's not good, too slow
 }
 
 void Scene::render(Window &window) {
     renderer.clear();
-    renderer.update_viewport(window, player.camera);
-    renderer.draw(player.camera, tile_tex_arr.get_id(),
-                                 entity_tex_arr.get_id());
+    renderer.update_viewport(window, player.camera.get_zoom());
+    renderer.draw_chunk(chunk.get_data(), player.camera, tile_tex_arr.get_id());
 }
 
 void Scene::init_player() {

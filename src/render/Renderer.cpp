@@ -6,8 +6,8 @@ namespace render {
 
 Renderer::Renderer(Shader &&shader_, const Camera &camera_) 
     : shader{std::move(shader_)},
-      saved_viewport{static_cast<float>(WINDOW_INIT_HEIGHT) /
-                     static_cast<float>(WINDOW_INIT_WIDTH),
+      saved_viewport{static_cast<float>(WINDOW_INIT_WIDTH) /
+                     static_cast<float>(WINDOW_INIT_HEIGHT),
                      camera_.get_zoom()}
 {
     configure_gl_state();
@@ -21,11 +21,28 @@ Shader Renderer::set_shader(Shader shader_) {
     return old_shader;
 }
 
+void Renderer::draw_chunk(const std::vector<gmt::TileData> &data,
+                          const Camera &camera,
+                          const GLuint &texture)
+{
+    shader.use();
+    apply_camera(camera);
+
+    glActiveTexture(GL_TEXTURE0);
+
+    glBindTexture(GL_TEXTURE_2D_ARRAY, texture);
+    // TODO: [optimization] lifetime long, I can don't update it every frame
+    glUniform1i(shader.get_uniform_location("isTextured"), true);
+    glUniform1i(shader.get_uniform_location("uTiles"), 0);
+    chunk_batch.draw(data, static_cast<GLsizei>(gmt::TrPerObj::TILE));
+}
+
 void Renderer::clear() const {
   glClearColor(0.2f, 0.3f, 0.4f, 1.0f);
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
 
+#if 0
 void Renderer::set_entities(const std::vector<gmt::EntityData> &entities_) {
     entities.set(entities_);
 }
@@ -43,13 +60,14 @@ void Renderer::draw(const Camera &camera, const GLuint tile_texture,
 
     glBindTexture(GL_TEXTURE_2D_ARRAY, tile_texture);
     // TODO: [optimization] lifetime long, I can don't update it every frame
-    glUniform1i (shader.get_uniform_location("isTextured"), true);
-    glUniform1i (shader.get_uniform_location("uTiles"), 0);
+    glUniform1i(shader.get_uniform_location("isTextured"), true);
+    glUniform1i(shader.get_uniform_location("uTiles"), 0);
     tiles.draw(static_cast<GLsizei>(gmt::TrPerObj::TILE));
 
     glBindTexture(GL_TEXTURE_2D_ARRAY, entity_texture);
     entities.draw(static_cast<GLsizei>(gmt::TrPerObj::ENTITY));
 }
+#endif
 
 void Renderer::configure_gl_state() const {
     glEnable(GL_DEPTH_TEST);
@@ -85,11 +103,11 @@ void Renderer::init_matrices(const Camera &camera) const {
                        1, GL_FALSE, glm::value_ptr(projection));
 }
 
-void Renderer::update_viewport(Window &window, const Camera &camera) {
+void Renderer::update_viewport(Window &window, const float zoom) {
     int width, height;
     glfwGetWindowSize(window.get(), &width, &height);
-    const float aspect = static_cast<float>(height) / static_cast<float>(width);
-    const float zoom = camera.get_zoom();
+
+    const float aspect = static_cast<float>(width) / static_cast<float>(height);
 
     if (!gmt::is_zero(aspect - saved_viewport.aspect) ||
         !gmt::is_zero(zoom - saved_viewport.zoom))
@@ -97,9 +115,7 @@ void Renderer::update_viewport(Window &window, const Camera &camera) {
         saved_viewport.aspect = aspect;
         saved_viewport.zoom = zoom;
 
-        const float zoom_aspect = zoom * aspect;
-// TODO: resolution should be equal to (width / height),
-//       now it is (height / width), fix it at that method
+        const float zoom_aspect = zoom / aspect;
         float resolution;
 
         switch (window.get_aspect_ratio())
@@ -107,33 +123,33 @@ void Renderer::update_viewport(Window &window, const Camera &camera) {
         case AspectRatio::AR_NONE:
             return;
         case AspectRatio::AR_16_10:
-            resolution = 10.0f / 16.0f;
+            resolution = 16.0f / 10.0f;
             break;
         case AspectRatio::AR_16_9:
-            resolution = 9.0f / 16.0f;
+            resolution = 16.0f / 9.0f;
             break;
         case AspectRatio::AR_21_9:
-            resolution = 9.0f / 21.0f;
+            resolution = 21.0f / 9.0f;
             break;
         case AspectRatio::AR_32_9:
-            resolution = 9.0f / 32.0f;
+            resolution = 32.0f / 9.0f;
             break;
         case AspectRatio::AR_3_2:
-            resolution = 2.0f / 3.0f;
+            resolution = 3.0f / 2.0f;
             break;
         case AspectRatio::AR_4_3:
-            resolution = 3.0f / 4.0f;
+            resolution = 4.0f / 3.0f;
             break;
         default:
             return;
         }
 
         glm::mat4 projection;
-        const float zoom_resolution = zoom * resolution;
+        const float zoom_resolution = zoom / resolution;
 
-        if (aspect > resolution) {
-            projection = glm::ortho(-zoom_resolution / aspect,
-                                     zoom_resolution / aspect, -zoom_resolution,
+        if (aspect < resolution) {
+            projection = glm::ortho(-zoom_resolution * aspect,
+                                     zoom_resolution * aspect, -zoom_resolution,
                                      zoom_resolution, -100.0f, 100.0f);
         } else {
             projection = glm::ortho(-zoom, zoom, -zoom_aspect, zoom_aspect,

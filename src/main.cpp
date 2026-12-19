@@ -44,6 +44,9 @@ int run_app() {
         return EXIT_FAILURE;
     }
 
+    std::cout << GLM_VERSION << std::endl;
+    std::cout << glfwGetVersionString() << std::endl;
+
     #if 0
         glfwSwapInterval(0);
     #endif

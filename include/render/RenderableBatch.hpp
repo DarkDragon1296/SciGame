@@ -3,17 +3,11 @@
 #include "geometry/Triangle.hpp"
 #include "glad.hpp"
 
-#include <glm/fwd.hpp>
-#include <glm/detail/type_vec3.hpp>
-#include <vector>
-#include <iostream>
-
 namespace render {
 
 // T must be a type that consists ONLY and ONLY of glm::vec3's
 template <typename T, GLenum MODE> 
 class RenderableBatch {
-    //std::vector<T> batch{};
     GLuint vbo = 0, vao = 0;
 
     public:

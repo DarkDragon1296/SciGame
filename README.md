@@ -24,7 +24,7 @@ graphics. The game engine is written using OpenGL.
 
 ``` bash
 git clone https://github.com/DarkDragon1296/SciGame/
-cd SciGame
+cd SciGame/
 cmake -B build
 cmake --build build/
 ./build/scigame

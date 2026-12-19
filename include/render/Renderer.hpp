@@ -14,36 +14,26 @@ class Renderer {
         float zoom{};
     };
 
-    using ChunkBatch   = RenderableBatch<gmt::TileData,   GL_TRIANGLES>;
+    using ChunkBatch  = RenderableBatch<gmt::TileData,   GL_TRIANGLES>;
     using EntityBatch = RenderableBatch<gmt::EntityData, GL_TRIANGLES>;
 
     ChunkBatch chunk_batch{};
-    //EntityBatch entities{};
+    EntityBatch entities{};
     Shader shader;
     Viewport saved_viewport{};
-
 
     public:
     Renderer(Shader &&shader_, const Camera &camera_);
 
     Shader set_shader(Shader shader_);
 
-// TODO: If we set smth like entity, tiles etc, we should to save it at ObjsData
-//       object. You should to del TileBatch and EntityBatch objs from that
-//       class and add ObjsData and save all data there
-#if 0
-    void set_entities(const std::vector<gmt::EntityData> &entities_);
-    void set_tiles(const std::vector<gmt::TileData> &tiles_); // TODO: TileRegions
-    void draw(const Camera &camera,
-              const GLuint tile_texture,
-              const GLuint entity_texture) const;
-#endif
-
-#if 1
     void draw_chunk(const std::vector<gmt::TileData> &data,
                     const Camera &camera,
                     const GLuint &texture);
-#endif
+
+    void draw_batch(const std::vector<gmt::EntityData> &data,
+                    const Camera &camera,
+                    const GLuint &texture);
 
     void update_viewport(Window &window, const float zoom);
     void clear() const;

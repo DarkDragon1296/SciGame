@@ -13,11 +13,6 @@ namespace render // TODO: rename to "namespace scene"
 class Scene {
     player::Player player{glm::vec2(0.0f, 0.0f)};
     Renderer renderer;
-    //gmt::ObjsData data{};
-
-// TODO: I'd want to see that field at timer
-//       and process_logic() should takes const ref of Timer
-    size_t frame_number;
 
 // TODO: I'd want to move all TextureArrays to some struct (or class) to reduce
 //       amount of variables with that
@@ -43,10 +38,10 @@ class Scene {
     void render(Window &window);
 
     private:
+    void init_world();
     void init_player();
     void init_tiles();
     void init_textures();
-    void init_objs_data();
 };
 
 } // namespace render

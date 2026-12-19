@@ -37,37 +37,26 @@ void Renderer::draw_chunk(const std::vector<gmt::TileData> &data,
     chunk_batch.draw(data, static_cast<GLsizei>(gmt::TrPerObj::TILE));
 }
 
-void Renderer::clear() const {
-  glClearColor(0.2f, 0.3f, 0.4f, 1.0f);
-  glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-}
-
-#if 0
-void Renderer::set_entities(const std::vector<gmt::EntityData> &entities_) {
-    entities.set(entities_);
-}
-
-void Renderer::set_tiles(const std::vector<gmt::TileData> &tiles_) {
-    tiles.set(tiles_);
-}
-
-void Renderer::draw(const Camera &camera, const GLuint tile_texture,
-                    const GLuint entity_texture) const {
+void Renderer::draw_batch(const std::vector<gmt::EntityData> &data,
+                          const Camera &camera,
+                          const GLuint &texture)
+{
     shader.use();
     apply_camera(camera);
 
     glActiveTexture(GL_TEXTURE0);
 
-    glBindTexture(GL_TEXTURE_2D_ARRAY, tile_texture);
+    glBindTexture(GL_TEXTURE_2D_ARRAY, texture);
     // TODO: [optimization] lifetime long, I can don't update it every frame
     glUniform1i(shader.get_uniform_location("isTextured"), true);
     glUniform1i(shader.get_uniform_location("uTiles"), 0);
-    tiles.draw(static_cast<GLsizei>(gmt::TrPerObj::TILE));
-
-    glBindTexture(GL_TEXTURE_2D_ARRAY, entity_texture);
-    entities.draw(static_cast<GLsizei>(gmt::TrPerObj::ENTITY));
+    entities.draw(data, static_cast<GLsizei>(gmt::TrPerObj::ENTITY));
 }
-#endif
+
+void Renderer::clear() const {
+  glClearColor(0.2f, 0.3f, 0.4f, 1.0f);
+  glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+}
 
 void Renderer::configure_gl_state() const {
     glEnable(GL_DEPTH_TEST);

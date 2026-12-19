@@ -29,8 +29,8 @@ const glm::vec2 &Entity::get_pos() const {
     return pos;
 }
 
-void Entity::append_to(std::vector<EntityData> &entity_data_dest) const {
-    entity_data_dest.push_back(data);
+const EntityData &Entity::get_data() const {
+    return data;
 }
 
 // TODO: rename to update_geometry()

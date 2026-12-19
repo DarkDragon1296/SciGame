@@ -44,6 +44,12 @@ int run_app() {
         return EXIT_FAILURE;
     }
 
+    #if 0
+        glfwSwapInterval(0);
+    #endif
+
+    float time;
+    const int iterations = 10000;
     Timer timer;
     Scene scene(Shader{vshader_path, fshader_path});
 
@@ -53,6 +59,14 @@ int run_app() {
         while(timer.can_step()) {
             scene.process_logic(window.get(), timer.get_delta_time());
             timer.take_step();
+        }
+
+        if (timer.get_frames() % iterations == iterations - 1) {
+            std::cout << static_cast<float>(iterations - 1) / time
+                      << "\n" << std::flush;
+            time = 0.0f;
+        } else {
+            time += timer.get_frame_time();
         }
 
         scene.update();

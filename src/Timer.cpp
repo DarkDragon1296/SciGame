@@ -17,12 +17,25 @@ float Timer::get_delta_time() const {
     return delta_time;
 }
 
+float Timer::get_frame_time() const {
+    return frame_time;
+}
+
+float Timer::get_fps() const {
+    return 1.0f / frame_time;
+}
+
+std::size_t Timer::get_frames() const {
+    return frames;
+}
+
 void Timer::update_accumulator() {
-    current_time = static_cast<float>(glfwGetTime());
-    float frame_time = current_time - previous_time;
+    float current_time = static_cast<float>(glfwGetTime());
+    frame_time = current_time - previous_time;
     previous_time = current_time;
     frame_time = std::min(frame_time, 0.25f);
     accumulator += frame_time;
+    frames++;
 }
 
 bool Timer::can_step() const {

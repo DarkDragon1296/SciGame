@@ -6,6 +6,7 @@ namespace render
 Scene::Scene(Shader &&shader_)
     : renderer{std::move(shader_), player.camera}
 {
+    init_world();
     init_player();
     init_textures();
 }
@@ -15,6 +16,19 @@ void Scene::process_logic(GLFWwindow *window, float delta_time) {
 }
 
 void Scene::update() {
+    /* Some code */
+}
+
+void Scene::render(Window &window) {
+    renderer.clear();
+    renderer.update_viewport(window, player.camera.get_zoom());
+    renderer.draw_chunk(chunk.get_data(), player.camera, tile_tex_arr.get_id());
+    renderer.draw_batch(std::vector{player.entity.get_data()},
+                        player.camera,
+                        entity_tex_arr.get_id());
+}
+
+void Scene::init_world() {
     chunk.set_chunk_pos(0, 0);
     const size_t CS = static_cast<size_t>(gmt::TileProperties::CHUNK_SIZE);
     for (size_t i = 0; i < CS; i++) {
@@ -28,16 +42,6 @@ void Scene::update() {
             }
         }
     }
-    //data.entities.clear();
-    //data.tiles.clear();
-
-    //player.entity.append_to(data.entities); // TODO: It's not good, too slow
-}
-
-void Scene::render(Window &window) {
-    renderer.clear();
-    renderer.update_viewport(window, player.camera.get_zoom());
-    renderer.draw_chunk(chunk.get_data(), player.camera, tile_tex_arr.get_id());
 }
 
 void Scene::init_player() {

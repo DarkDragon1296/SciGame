@@ -27,7 +27,7 @@ class Entity {
     void set_pos(const glm::vec2 &pos_);
     void get_size(float &w, float &h) const;
     const glm::vec2 &get_pos() const;
-    void append_to(std::vector<EntityData> &entity_data_dest) const;
+    const EntityData &get_data() const;
 
     private:
     void calc_entity();
